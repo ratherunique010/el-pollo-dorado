@@ -96,14 +96,14 @@
   <header class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-[45px] sm:top-[41px] z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
       <!-- Logo tipográfico + emblema minimalista de pollo asado en rojo y amarillo -->
+      <!-- Logo tipográfico + emblema con foto y respaldo automático -->
       <a href="#carta" onclick="switchToClientView()" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-full border-2 border-[#C81E1E] bg-[#FEF9C3] flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] transition">
-          <svg class="w-6 h-6 text-[#C81E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15.5 6.5c2.2 1.8 3 4.8 1.6 7.4-1.3 2.4-4.2 3.6-7.1 3.1-2.6-.4-4.7-2.2-5.3-4.6-.5-2.1.3-4.4 2.1-5.8 2.4-1.9 6.2-2.1 8.7-.1Z" fill="#FACC15"/>
-            <path d="M17.2 13.8l3.1 2.2c.6.4.8 1.2.4 1.8-.4.6-1.2.8-1.8.4l-2.9-2.1"/>
-            <circle cx="20.6" cy="18.2" r="1.1" fill="currentColor"/>
-            <path d="M9 4.2c.3-.8.9-1.2.9-1.2M12 3.8c.3-.8.9-1.2.9-1.2" class="text-[#C81E1E]"/>
-          </svg>
+        <div class="w-12 h-12 rounded-full border-2 border-[#C81E1E] bg-[#FEF9C3] overflow-hidden flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] transition shadow-2xs">
+          <img id="brand-logo-img"
+            src="logo-pollo-dorado.jpg"
+            alt="Logo El Pollo Dorado"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/FEF9C3/C81E1E?text=PD';"
+            class="w-full h-full object-cover object-top" />
         </div>
         <div>
           <div class="font-extrabold tracking-wider text-base sm:text-lg leading-none text-gray-900 uppercase">
@@ -574,6 +574,8 @@
         name: '',
         phone: '',
         pickupSlot: 'En 20 min',
+        paymentMethod: 'pickup',
+        cardLast4: '',
         notes: ''
       }
     };
@@ -927,10 +929,14 @@
       // Caso A: Mostrar ticket tras confirmar pedido simulado
       if (state.lastConfirmedOrder) {
         const order = state.lastConfirmedOrder;
+        const paymentLabel = order.paymentMethod === 'card'
+          ? `Tarjeta (simulado · •••• ${order.cardLast4 || '4242'})`
+          : 'Al recoger en local';
         const waLines = [
           `Hola El Pollo Dorado, acabo de hacer el pedido *${order.ticket}* para recoger:`,
           ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`),
           `*Total:* ${formatEuro(order.total)}`,
+          `*Pago:* ${paymentLabel}`,
           `*Recogida:* ${order.pickupSlot}`,
           `*Nombre:* ${order.customerName} (${order.phone})`
         ];
@@ -956,6 +962,10 @@
               <span>Cliente: <strong class="text-gray-900">${order.customerName}</strong></span>
               <span>Tel: <strong class="text-gray-900">${order.phone}</strong></span>
             </div>
+            <div class="flex justify-between text-xs text-gray-600 border-b border-gray-100 pb-2">
+              <span>Método de pago:</span>
+              <strong class="text-gray-900">${paymentLabel}</strong>
+            </div>
             <ul class="space-y-2">
               ${order.items.map(i => `
                 <li class="flex justify-between text-xs">
@@ -970,7 +980,7 @@
               </div>
             ` : ''}
             <div class="flex justify-between items-center pt-2 border-t border-gray-200 font-bold text-base">
-              <span>Total a pagar al recoger</span>
+              <span>${order.paymentMethod === 'card' ? 'Total cobrado (simulado)' : 'Total a pagar al recoger'}</span>
               <span class="text-[#C81E1E] font-extrabold">${formatEuro(order.total)}</span>
             </div>
           </div>
@@ -1077,6 +1087,59 @@
 
         <form id="checkout-form" onsubmit="confirmOrder(event)" class="space-y-3 pt-2 border-t border-gray-100">
           <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
+              Método de pago
+            </label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="selectPaymentMethod('pickup')"
+                class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  state.customerForm.paymentMethod === 'pickup'
+                    ? 'bg-[#FACC15] text-gray-900 border-[#EAB308] shadow-2xs'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
+                }">
+                Al recoger en tienda
+              </button>
+              <button type="button" onclick="selectPaymentMethod('card')"
+                class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  state.customerForm.paymentMethod === 'card'
+                    ? 'bg-[#C81E1E] text-white border-[#C81E1E] shadow-2xs'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
+                }">
+                💳 Tarjeta (Simulado)
+              </button>
+            </div>
+          </div>
+
+          ${state.customerForm.paymentMethod === 'card' ? `
+            <div class="bg-[#FEF2F2]/70 border border-red-200 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#C81E1E]">Pago con tarjeta de prueba (no se realizan cargos reales)</span>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-700 mb-1">Número de tarjeta *</label>
+                <input id="card-number-input" type="text" inputmode="numeric" maxlength="19" required
+                  oninput="formatCardNumber(this)"
+                  placeholder="4242 •••• •••• 4242"
+                  class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-semibold text-gray-700 mb-1">Caducidad *</label>
+                  <input type="text" inputmode="numeric" maxlength="5" required
+                    placeholder="12/28"
+                    class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-gray-700 mb-1">CVC *</label>
+                  <input type="text" inputmode="numeric" maxlength="4" required
+                    placeholder="123"
+                    class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Tu nombre *</label>
             <input type="text" required value="${state.customerForm.name}"
               oninput="syncCustomerForm('name', this.value)"
@@ -1101,12 +1164,12 @@
 
       footer.innerHTML = `
         <div class="flex items-center justify-between mb-3">
-          <span class="text-sm font-medium text-gray-600">Total (pago al recoger)</span>
+          <span class="text-sm font-medium text-gray-600">${state.customerForm.paymentMethod === 'card' ? 'Total con tarjeta (simulado)' : 'Total (pago al recoger)'}</span>
           <span class="text-xl font-extrabold text-[#C81E1E]">${formatEuro(total)}</span>
         </div>
         <button type="submit" form="checkout-form"
           class="w-full py-3.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          Confirmar Pedido para Recogida (Simulado)
+          ${state.customerForm.paymentMethod === 'card' ? `Pagar ${formatEuro(total)} con Tarjeta (Simulado)` : 'Confirmar Pedido para Recogida (Simulado)'}
         </button>
       `;
     }
@@ -1114,6 +1177,18 @@
     function selectPickupSlot(slot) {
       state.customerForm.pickupSlot = slot;
       renderCartDrawer();
+    }
+
+    function selectPaymentMethod(method) {
+      state.customerForm.paymentMethod = method;
+      renderCartDrawer();
+    }
+
+    function formatCardNumber(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 16);
+      const groups = digits.match(/.{1,4}/g);
+      input.value = groups ? groups.join(' ') : '';
+      state.customerForm.cardLast4 = digits.slice(-4);
     }
 
     function confirmOrder(event) {
@@ -1130,6 +1205,8 @@
         customerName: state.customerForm.name.trim() || 'Cliente Demo',
         phone: state.customerForm.phone.trim() || '600 000 000',
         pickupSlot: state.customerForm.pickupSlot,
+        paymentMethod: state.customerForm.paymentMethod,
+        cardLast4: state.customerForm.cardLast4 || '4242',
         notes: state.customerForm.notes.trim(),
         status: 'Pendiente',
         createdAt: timeStr,
@@ -1141,6 +1218,7 @@
       state.lastConfirmedOrder = newOrder;
       state.cart = [];
       state.customerForm.notes = '';
+      state.customerForm.cardLast4 = '';
 
       updateCartBadge();
       renderMenu();
@@ -1294,6 +1372,9 @@
               <div>
                 <div class="font-bold text-gray-900">${order.customerName}</div>
                 <div class="text-gray-500">${order.phone}</div>
+                <div class="text-[11px] font-semibold text-gray-600 mt-0.5">
+                  ${order.paymentMethod === 'card' ? `💳 Tarjeta (•••• ${order.cardLast4 || '4242'})` : '🏪 Pago en tienda'}
+                </div>
               </div>
               <div class="text-right">
                 <span class="text-[11px] uppercase text-gray-400 block">Recogida</span>
