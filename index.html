@@ -95,14 +95,13 @@
   <!-- ===================================================================== -->
   <header class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-[45px] sm:top-[41px] z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
-      <!-- Logo tipográfico + emblema minimalista de pollo asado en rojo y amarillo -->
-      <!-- Logo tipográfico + emblema con foto y respaldo automático -->
-      <a href="#carta" onclick="switchToClientView()" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-full border-2 border-[#C81E1E] bg-[#FEF9C3] overflow-hidden flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] transition shadow-2xs">
-          <img id="brand-logo-img"
+      <!-- Logo principal agrandado con foto y respaldo automático -->
+      <a href="#carta" onclick="switchToClientView()" class="flex items-center gap-3.5 group">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-[#EAB308] bg-[#FEF9C3] overflow-hidden flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition">
+          <img id="brand-logo-large-img"
             src="https://raw.githubusercontent.com/ratherunique010/el-pollo-dorado/main/logopollodorado.jpeg"
             alt="Logo El Pollo Dorado"
-            onerror="if(!this.dataset.localTried){this.dataset.localTried='1';this.src='logopollodorado.jpeg';}else{this.onerror=null;this.src='https://placehold.co/96x96/FEF9C3/C81E1E?text=PD';}"
+            onerror="if(!this.dataset.localTried){this.dataset.localTried='1';this.src='logopollodorado.jpeg';}else{this.onerror=null;this.src='https://placehold.co/192x192/FACC15/18181B?text=EL+POLLO+DORADO';}"
             class="w-full h-full object-cover object-top" />
         </div>
         <div>
