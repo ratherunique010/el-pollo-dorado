@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Pollo Dorado · Carta Digital &amp; Pedidos (Prototipo)</title>
+  <title>El Pollo Dorado · Carta Digital &amp; Encargos Online</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -49,25 +49,25 @@
 <body class="bg-white text-gray-900 font-sans antialiased selection:bg-yellow-200 selection:text-red-900">
 
   <!-- ===================================================================== -->
-  <!-- 1. BARRA SUPERIOR DE PROTOTIPO / DEMO (ESTILO OPSSYNK)                 -->
+  <!-- 1. BARRA SUPERIOR DE ENCARGOS ONLINE                                  -->
   <!-- ===================================================================== -->
   <div class="bg-[#18181B] text-white text-xs border-b-2 border-[#C81E1E] sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <!-- Izquierda: Identificador y etiqueta de prototipo -->
+      <!-- Izquierda: Identificador y etiqueta de encargos online -->
       <div class="flex items-center gap-2.5 flex-wrap">
-        <span class="font-bold tracking-tight text-sm text-white">ElPolloDorado<span class="text-[#FACC15]">.app</span></span>
+        <span class="font-bold tracking-tight text-sm text-white">elpollodorado<span class="text-[#FACC15]">.net</span></span>
         <span class="bg-[#FACC15] text-[#18181B] font-extrabold px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
-          PROTOTIPO
+          ENCARGOS ONLINE
         </span>
         <span class="text-zinc-300 hidden md:inline">
-          Propuesta para El Pollo Dorado · Pedidos y pagos simulados
+          Pedidos para recoger en Playa de San Juan · Tel. 965 15 61 57
         </span>
       </div>
 
-      <!-- Derecha: Selector de horario simulado, Back Office y Reiniciar -->
+      <!-- Derecha: Selector de turno, Back Office y Reiniciar -->
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <div class="flex items-center gap-1.5">
-          <label for="sim-time-select" class="text-zinc-400 hidden sm:inline">Horario:</label>
+          <label for="sim-time-select" class="text-zinc-400 hidden sm:inline">Turno:</label>
           <select id="sim-time-select" onchange="handleSimTimeChange(this.value)"
             class="bg-zinc-800 text-zinc-100 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[#FACC15] cursor-pointer">
             <option value="realtime">Hora real (Alicante)</option>
@@ -84,7 +84,7 @@
 
         <button onclick="resetDemo()"
           class="bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg px-2.5 py-1 font-medium transition cursor-pointer">
-          Reiniciar demo
+          Restaurar carta
         </button>
       </div>
     </div>
@@ -671,7 +671,7 @@
       renderMenu();
       updateCartBadge();
       renderBackOffice();
-      showToast('Demo reiniciada a los valores originales');
+      showToast('Carta y pedidos restaurados');
     }
 
     // -----------------------------------------------------------------------
