@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Pollo Dorado · Carta Digital &amp; Pedidos (Prototipo)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#18181B',
+              red: '#C81E1E',
+              redHover: '#B91C1C',
+              redLight: '#FEF2F2',
+              yellow: '#FACC15',
+              yellowDark: '#EAB308',
+              yellowLight: '#FEF9C3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-yellow-200 selection:text-red-900">
+
+  <!-- ===================================================================== -->
+  <!-- 1. BARRA SUPERIOR DE PROTOTIPO / DEMO (ESTILO OPSSYNK)                 -->
+  <!-- ===================================================================== -->
+  <div class="bg-[#18181B] text-white text-xs border-b-2 border-[#C81E1E] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Izquierda: Identificador y etiqueta de prototipo -->
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <span class="font-bold tracking-tight text-sm text-white">ElPolloDorado<span class="text-[#FACC15]">.app</span></span>
+        <span class="bg-[#FACC15] text-[#18181B] font-extrabold px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
+          PROTOTIPO
+        </span>
+        <span class="text-zinc-300 hidden md:inline">
+          Propuesta para El Pollo Dorado · Pedidos y pagos simulados
+        </span>
+      </div>
+
+      <!-- Derecha: Selector de horario simulado, Back Office y Reiniciar -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <label for="sim-time-select" class="text-zinc-400 hidden sm:inline">Horario:</label>
+          <select id="sim-time-select" onchange="handleSimTimeChange(this.value)"
+            class="bg-zinc-800 text-zinc-100 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-[#FACC15] cursor-pointer">
+            <option value="realtime">Hora real (Alicante)</option>
+            <option value="noon">Mediodía (13:30 · Horno a pleno rendimiento)</option>
+            <option value="night">Noche (20:30 · Turno cena)</option>
+          </select>
+        </div>
+
+        <button id="toggle-view-btn" onclick="toggleMainView()"
+          class="bg-[#C81E1E] hover:bg-[#B91C1C] text-white border border-red-500/40 rounded-lg px-3 py-1 font-semibold transition flex items-center gap-1.5 cursor-pointer">
+          <span id="toggle-view-label">Abrir el back office</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <button onclick="resetDemo()"
+          class="bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg px-2.5 py-1 font-medium transition cursor-pointer">
+          Reiniciar demo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CABECERA PRINCIPAL DE MARCA ("EL POLLO DORADO")                    -->
+  <!-- ===================================================================== -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-[45px] sm:top-[41px] z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+      <!-- Logo tipográfico + emblema minimalista de pollo asado en rojo y amarillo -->
+      <a href="#carta" onclick="switchToClientView()" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full border-2 border-[#C81E1E] bg-[#FEF9C3] flex items-center justify-center shrink-0 group-hover:bg-[#FACC15] transition">
+          <svg class="w-6 h-6 text-[#C81E1E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15.5 6.5c2.2 1.8 3 4.8 1.6 7.4-1.3 2.4-4.2 3.6-7.1 3.1-2.6-.4-4.7-2.2-5.3-4.6-.5-2.1.3-4.4 2.1-5.8 2.4-1.9 6.2-2.1 8.7-.1Z" fill="#FACC15"/>
+            <path d="M17.2 13.8l3.1 2.2c.6.4.8 1.2.4 1.8-.4.6-1.2.8-1.8.4l-2.9-2.1"/>
+            <circle cx="20.6" cy="18.2" r="1.1" fill="currentColor"/>
+            <path d="M9 4.2c.3-.8.9-1.2.9-1.2M12 3.8c.3-.8.9-1.2.9-1.2" class="text-[#C81E1E]"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold tracking-wider text-base sm:text-lg leading-none text-gray-900 uppercase">
+            EL POLLO <span class="text-[#C81E1E]">DORADO</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-gray-500 mt-1 font-medium">
+            Asador &amp; Comida Casera · c/ Av. Bruselas, 17 (Playa San Juan) · <span class="text-[#C81E1E] font-bold">Solo Recogida</span>
+          </p>
+        </div>
+      </a>
+
+      <!-- Navegación Desktop + Botón Pedido -->
+      <div class="flex items-center gap-5 lg:gap-7">
+        <nav id="client-nav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+          <a href="#carta" onclick="filterByCategory('Todo')" class="hover:text-[#C81E1E] transition">Carta</a>
+          <a href="#carta" onclick="filterByCategory('Especial Navidades 2026')" class="text-[#C81E1E] font-bold hover:opacity-80 transition">🎄 Navidades 2026</a>
+          <a href="#nosotros" class="hover:text-[#C81E1E] transition">Nosotros</a>
+          <a href="#ubicacion" class="hover:text-[#C81E1E] transition">Reservas &amp; Ubicación</a>
+        </nav>
+
+        <!-- Botón Rojo Intenso con contador Amarillo Dorado "Pedido (X)" -->
+        <button onclick="openCartDrawer()"
+          class="bg-[#C81E1E] hover:bg-[#B91C1C] active:scale-[0.99] text-white font-bold text-sm px-4 py-2 rounded-full shadow-sm transition flex items-center gap-2.5 cursor-pointer">
+          <span>Pedido</span>
+          <span id="header-cart-count" class="bg-[#FACC15] text-gray-900 font-extrabold text-xs w-5 h-5 rounded-full flex items-center justify-center">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA A: CARTA DIGITAL DEL CLIENTE (ESTILO CAFÉ BARDÍN)               -->
+  <!-- ===================================================================== -->
+  <main id="client-view" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+
+    <!-- Banner de estado del horario simulado y teléfonos de reserva -->
+    <div id="sim-status-banner" class="mb-6 bg-[#FEF9C3]/70 border border-[#EAB308]/50 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-gray-900">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#C81E1E] animate-pulse shrink-0"></span>
+        <span id="sim-status-text" class="font-medium">
+          Horno encendido · Recogida en <strong>c/ Av. Bruselas, 17</strong> (Playa San Juan) · Tiempo estimado: <strong>20 min</strong>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="bg-white border border-gray-200 text-gray-800 font-bold text-[11px] px-2.5 py-0.5 rounded-full">
+          📞 965 15 61 57 · 📱 666 89 51 99
+        </span>
+        <span class="bg-[#C81E1E] text-white font-bold text-[11px] px-2.5 py-0.5 rounded-full">
+          Solo Recogida
+        </span>
+      </div>
+    </div>
+
+    <!-- Título de sección editorial -->
+    <div id="carta" class="scroll-mt-32 mb-5">
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight">
+        Carta y pedidos para recoger
+      </h1>
+      <p class="text-sm text-gray-500 mt-1">
+        Pollos asados al momento, arroces por encargo, platos caseros y nuestro <strong>Menú Especial Navidades 2026</strong>.
+      </p>
+    </div>
+
+    <!-- Barra de Filtros Píldora + Buscador en Tiempo Real -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-6 border-b border-gray-200">
+      <!-- Píldoras de categoría -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+      <!-- Buscador en tiempo real -->
+      <div class="relative w-full lg:w-80 shrink-0">
+        <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" type="text" oninput="handleSearch(this.value)"
+          placeholder="Buscar: pollo, paella, pierna, cabrito, arroz..."
+          class="w-full pl-10 pr-9 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full focus:bg-white focus:outline-none focus:border-[#C81E1E] transition" />
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#C81E1E] text-xs font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Contenedor Principal de la Carta (2 Columnas editoriales estilo Café Bardín) -->
+    <div id="menu-sections-container" class="mt-8 space-y-12"></div>
+
+    <!-- =================================================================== -->
+    <!-- SECCIONES INFORMATIVAS: NOSOTROS Y UBICACIÓN & HORARIO              -->
+    <!-- =================================================================== -->
+    <section id="nosotros" class="scroll-mt-28 mt-20 pt-12 border-t border-gray-200">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#FEF2F2]/50 border border-red-100 rounded-3xl p-6 sm:p-10">
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-gray-900 bg-[#FACC15] px-3 py-1 rounded-full">
+            Calidad, Sabor y Tradición
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gray-900">
+            Comida casera y asador en Playa de San Juan
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+            En <strong>El Pollo Dorado</strong> preparamos a diario pollos asados dorados al punto, paellas y arroces tradicionales, guisos caseros por kilo o ración y nuestro especial de <strong>Navidades 2026</strong> por encargo.
+          </p>
+          <p class="text-sm text-gray-600 leading-relaxed">
+            Haz tu pedido online o reserva por teléfono para recoger recién hecho en nuestro local de <strong>c/ Av. Bruselas, 17</strong> sin esperas.
+          </p>
+          <div class="grid grid-cols-3 gap-4 pt-2">
+            <div class="bg-white p-3.5 rounded-2xl border border-red-100">
+              <div class="font-extrabold text-lg text-[#C81E1E]">100%</div>
+              <div class="text-xs text-gray-500">Comida casera</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-red-100">
+              <div class="font-extrabold text-lg text-gray-900">2026</div>
+              <div class="text-xs text-gray-500">Especial Navidades</div>
+            </div>
+            <div class="bg-white p-3.5 rounded-2xl border border-red-100">
+              <div class="font-extrabold text-lg text-[#C81E1E]">0 min</div>
+              <div class="text-xs text-gray-500">Espera con encargo</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-sm">
+          <h3 class="font-bold text-base text-gray-900 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#C81E1E]"></span>
+            ¿Cómo funciona tu pedido para recoger?
+          </h3>
+          <ol class="space-y-3 text-sm text-gray-600">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#C81E1E] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+              <span>Selecciona tus platos de la carta o del Especial Navidades 2026.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#C81E1E] text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+              <span>Elige la hora de recogida e indica cualquier nota (por ejemplo, si el plato es por kg o encargo navideño).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#FACC15] text-gray-900 text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+              <span>Confirma tu ticket o envíalo directo por WhatsApp al <strong>666 89 51 99</strong> y recógelo en tienda.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion" class="scroll-mt-28 mt-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#C81E1E]">Dónde estamos y Reservas</span>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mt-1">Playa San Juan, Alicante</h3>
+            <p class="text-sm text-gray-600 mt-3">
+              <strong>c/ Av. Bruselas, 17</strong><br />
+              03540 Playa de San Juan · Alicante
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a href="tel:965156157" class="inline-flex items-center gap-1.5 text-xs font-bold text-gray-900 bg-[#FEF9C3] border border-[#EAB308]/60 px-3 py-1.5 rounded-xl hover:bg-[#FACC15] transition">
+                <span>📞 Fijo: 965 15 61 57</span>
+              </a>
+              <a href="https://wa.me/34666895199" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#25D366] px-3 py-1.5 rounded-xl hover:bg-[#1ebe5d] transition">
+                <span>💬 WhatsApp: 666 89 51 99</span>
+              </a>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500">
+            * Para encargos del <strong>Menú de Navidades 2026</strong> y paellas, recomendamos reservar con antelación.
+          </div>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#C81E1E]">Horario de recogida</span>
+            <h3 class="font-serif text-2xl font-bold text-gray-900 mt-1">Abierto para tus comidas</h3>
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="flex justify-between py-1.5 border-b border-gray-100">
+                <span class="font-medium text-gray-700">Mediodías</span>
+                <span class="font-bold text-gray-900">11:30 – 15:30</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-gray-100">
+                <span class="font-medium text-gray-700">Tardes / Noches</span>
+                <span class="font-bold text-gray-900">19:30 – 22:30</span>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="font-medium text-gray-500">Fechas especiales Navidad</span>
+                <span class="font-bold text-[#C81E1E]">Consultar encargos</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-gray-100 text-xs text-gray-500">
+            Modalidad exclusiva: <strong>Recogida en local (c/ Av. Bruselas, 17)</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA B: BACK OFFICE (PANEL DE GESTIÓN DEL LOCAL)                     -->
+  <!-- ===================================================================== -->
+  <section id="backoffice-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-200">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="bg-[#C81E1E] text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+            Back Office
+          </span>
+          <span class="text-xs text-gray-500">Panel de cocina y carta · El Pollo Dorado</span>
+        </div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mt-1">
+          Gestión del Asador en Tiempo Real
+        </h1>
+      </div>
+
+      <button onclick="switchToClientView()"
+        class="self-start sm:self-auto bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition cursor-pointer">
+        ← Volver a la Carta del Cliente
+      </button>
+    </div>
+
+    <!-- Pestañas del Back Office -->
+    <div class="flex items-center gap-2 mt-6 border-b border-gray-200 pb-4">
+      <button id="bo-tab-orders-btn" onclick="switchBackOfficeTab('orders')"
+        class="px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer">
+        Pedidos Recibidos (<span id="bo-orders-count">0</span>)
+      </button>
+      <button id="bo-tab-menu-btn" onclick="switchBackOfficeTab('menu')"
+        class="px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer">
+        Gestión de Carta &amp; Precios
+      </button>
+    </div>
+
+    <!-- Sub-pestaña 1: Pedidos Recibidos -->
+    <div id="bo-orders-panel" class="mt-6">
+      <div class="flex items-center justify-between mb-4">
+        <p class="text-sm text-gray-600">
+          Los pedidos confirmados desde la carta aparecen aquí al instante para controlar el pase de horno.
+        </p>
+      </div>
+      <div id="bo-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- Sub-pestaña 2: Gestión de Carta y Precios -->
+    <div id="bo-menu-panel" class="hidden mt-6 space-y-8">
+      <div class="bg-[#FEF2F2]/60 border border-red-100 rounded-2xl p-5 sm:p-6">
+        <h2 class="font-bold text-base text-gray-900 mb-3">Añadir nuevo plato o sugerencia del día</h2>
+        <form onsubmit="handleAddMenuItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <input id="new-item-name" type="text" required placeholder="Nombre (ej. Pollo Picante)"
+            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          <select id="new-item-category"
+            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]">
+            <option value="Especial Navidades 2026">Especial Navidades 2026</option>
+            <option value="Pollos & Combinados">Pollos &amp; Combinados</option>
+            <option value="Arroces & Paellas">Arroces &amp; Paellas</option>
+            <option value="Platos Caseros & Carnes">Platos Caseros &amp; Carnes</option>
+            <option value="Ensaladas & Marisco">Ensaladas &amp; Marisco</option>
+            <option value="Postres & Croquetas">Postres &amp; Croquetas</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+          <input id="new-item-price" type="number" step="0.10" min="0.50" required placeholder="Precio € (ej. 13.00)"
+            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          <input id="new-item-desc" type="text" placeholder="Descripción o formato (ej. Ración / kg)"
+            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          <button type="submit"
+            class="bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+            + Publicar en Carta
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+        <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-gray-700">Edita cualquier precio directamente y pulsa "Aplicar" o presiona Enter:</span>
+          <span class="text-[11px] font-semibold text-[#C81E1E]">Los cambios se reflejan al instante en la carta del cliente</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50/60 border-b border-gray-200 text-xs uppercase text-gray-500">
+                <th class="py-3.5 px-4 font-semibold">Producto</th>
+                <th class="py-3.5 px-4 font-semibold">Categoría</th>
+                <th class="py-3.5 px-4 font-semibold">Precio (€)</th>
+                <th class="py-3.5 px-4 font-semibold">Disponibilidad</th>
+              </tr>
+            </thead>
+            <tbody id="bo-menu-table-body" class="divide-y divide-gray-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. DRAWER LATERAL DEL CARRITO DE PEDIDO PARA RECOGIDA                 -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="closeCartDrawer()"
+    class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-50 hidden transition-opacity"></div>
+
+  <aside id="cart-drawer"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-white">
+      <div>
+        <h2 class="font-bold text-lg text-gray-900">Tu pedido para recoger</h2>
+        <p class="text-xs text-gray-500">El Pollo Dorado · c/ Av. Bruselas, 17 (Playa San Juan)</p>
+      </div>
+      <button onclick="closeCartDrawer()"
+        class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 font-bold cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <div id="cart-body" class="flex-1 overflow-y-auto px-6 py-5 space-y-6"></div>
+    <div id="cart-footer" class="p-6 border-t border-gray-200 bg-gray-50"></div>
+  </aside>
+
+  <!-- Notificación Toast flotante (sin alert()) -->
+  <div id="toast-notification"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#18181B] text-white border border-[#FACC15]/50 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300">
+    Acción completada
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA COMPLETA DE LA APLICACIÓN (JAVASCRIPT)                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. CATÁLOGO REAL COMPLETO DE EL POLLO DORADO (NAVIDADES 2026 + CARTA)
+    // -----------------------------------------------------------------------
+    const WHATSAPP_PHONE = '34666895199';
+
+    const CATEGORIES = [
+      'Todo',
+      'Especial Navidades 2026',
+      'Pollos & Combinados',
+      'Arroces & Paellas',
+      'Platos Caseros & Carnes',
+      'Ensaladas & Marisco',
+      'Postres & Croquetas',
+      'Bebidas'
+    ];
+
+    const INITIAL_MENU = [
+      // 1. Especial Navidades 2026
+      { id: 'nav-pierna-media', name: 'PIERNA DE CERDO (MEDIA)', category: 'Especial Navidades 2026', price: 75.00, description: 'Especial Navidades 2026 · Media pieza asada al horno en su jugo.', available: true },
+      { id: 'nav-pierna-entera', name: 'PIERNA DE CERDO (ENTERA)', category: 'Especial Navidades 2026', price: 120.00, description: 'Especial Navidades 2026 · Pieza entera asada tradicional para celebraciones.', available: true },
+      { id: 'nav-cabrito', name: 'PALETILLA DE CABRITO LECHAL (PIEZA)', category: 'Especial Navidades 2026', price: 50.00, description: 'Especial Navidades 2026 · Pieza tierna asada lentamente.', available: true },
+      { id: 'nav-cordero', name: 'PALETILLA DE CORDERO (PIEZA)', category: 'Especial Navidades 2026', price: 45.00, description: 'Especial Navidades 2026 · Pieza dorada al horno tradicional.', available: true },
+      { id: 'nav-redondo-cerdo', name: 'REDONDO DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración fileteada con salsa casera.', available: true },
+      { id: 'nav-redondo-ternera', name: 'REDONDO DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración de ternera asada en su jugo.', available: true },
+      { id: 'nav-redondo-pollo', name: 'REDONDO DE POLLO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración jugosa de pollo relleno asado.', available: true },
+      { id: 'nav-carrillada-cerdo', name: 'CARRILLADA DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Estofada a fuego lento hasta quedar melosa.', available: true },
+      { id: 'nav-carrillada-ternera', name: 'CARRILLADA DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 20.00, description: 'Especial Navidades 2026 · Ración de carrillada de ternera en salsa.', available: true },
+      { id: 'nav-codillo', name: 'CODILLO (PIEZA)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Pieza entera asada al punto.', available: true },
+      { id: 'nav-cocido', name: 'COCIDO (RACIÓN)', category: 'Especial Navidades 2026', price: 17.00, description: 'Especial Navidades 2026 · Ración completa tradicional.', available: true },
+      { id: 'nav-caldo-pelotas', name: 'CALDO CON PELOTAS (RACIÓN)', category: 'Especial Navidades 2026', price: 8.00, description: 'Especial Navidades 2026 · Receta típica navideña alicantina.', available: true },
+      { id: 'nav-sobre-barriga', name: 'SOBRE BARRIGA (RACIÓN)', category: 'Especial Navidades 2026', price: 18.00, description: 'Especial Navidades 2026 · Ración tradicional cocinada lentamente.', available: true },
+      { id: 'nav-dorada-rellena', name: 'DORADA RELLENA DE GAMBAS Y ESPINACAS (RACIÓN)', category: 'Especial Navidades 2026', price: 12.00, description: 'Especial Navidades 2026 · Horno tradicional con relleno marinero.', available: true },
+      { id: 'nav-tomates-rellenos', name: 'TOMATES RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 6.00, description: 'Especial Navidades 2026 · Entrante frío relleno casero.', available: true },
+      { id: 'nav-aguacate-relleno', name: 'AGUACATE RELLENO (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Entrante festivo preparado al momento.', available: true },
+      { id: 'nav-cocktail-marisco', name: 'COCKTAIL DE MARISCO (RACIÓN)', category: 'Especial Navidades 2026', price: 14.00, description: 'Especial Navidades 2026 · Selección de marisco con salsa rosa casera.', available: true },
+      { id: 'nav-pimientos-piquillo', name: 'PIMIENTOS DEL PIQUILLO RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 4.00, description: 'Especial Navidades 2026 · Ración de pimientos rellenos caseros.', available: true },
+      { id: 'nav-patatas-arrugadas', name: 'PATATAS ARRUGADAS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Guarnición tradicional perfecta para asados.', available: true },
+      { id: 'nav-huevos-rellenos', name: 'HUEVOS RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Clásico navideño preparado en casa.', available: true },
+
+      // 2. Pollos & Combinados
+      { id: 'pollo-entero', name: 'POLLO ENTERO', category: 'Pollos & Combinados', price: 13.00, description: 'Pollo asado entero dorado al punto en su jugo.', available: true },
+      { id: 'medio-pollo', name: 'MEDIO POLLO', category: 'Pollos & Combinados', price: 8.00, description: 'Media ración de nuestro pollo asado.', available: true },
+      { id: 'pechuga', name: 'PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Pechuga de pollo preparada al momento.', available: true },
+      { id: 'plato-combinado', name: 'PLATO COMBINADO: PATATAS + HUEVO + PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Plato completo listo para llevar.', available: true },
+      { id: 'ternera-huevo', name: 'TERNERA Y HUEVO', category: 'Pollos & Combinados', price: 10.00, description: 'Plato combinado con ternera tierna y huevo.', available: true },
+      { id: 'patatas-fritas', name: 'PATATAS FRITAS', category: 'Pollos & Combinados', price: 4.50, description: 'Ración de patatas fritas recién hechas.', available: true },
+      { id: 'patatas-alioli', name: 'PATATAS ALIOLI', category: 'Pollos & Combinados', price: 14.00, description: 'Patatas caseras con salsa alioli tradicional.', available: true },
+      { id: 'tortilla-cebolla', name: 'TORTILLA DE PATATAS CON CEBOLLA', category: 'Pollos & Combinados', price: 13.00, description: 'Tortilla española jugosa con cebolla.', available: true },
+      { id: 'tortilla-pequena', name: 'TORTILLA DE PATATAS PEQUEÑA', category: 'Pollos & Combinados', price: 12.00, description: 'Formato pequeño recién cuajado.', available: true },
+
+      // 3. Arroces & Paellas
+      { id: 'arroz-blanco', name: 'ARROZ BLANCO', category: 'Arroces & Paellas', price: 11.00, description: 'Ración de arroz blanco suelto.', available: true },
+      { id: 'arroz-3-delicias', name: 'ARROZ 3 DELICIAS', category: 'Arroces & Paellas', price: 12.00, description: 'Salteado tradicional con tortilla, jamón y guisantes.', available: true },
+      { id: 'paella-mariscos', name: 'PAELLA DE MARISCOS', category: 'Arroces & Paellas', price: 12.00, description: 'Con caldo de pescado casero y marisco seleccionado.', available: true },
+      { id: 'paella-pollo-verduras', name: 'PAELLA POLLO-VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Receta tradicional con pollo y verduras frescas.', available: true },
+      { id: 'paella-magro-verduras', name: 'PAELLA MAGRO VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Con magro tierno y verduras de temporada.', available: true },
+      { id: 'arroz-a-banda', name: 'ARROZ A BANDA', category: 'Arroces & Paellas', price: 12.00, description: 'Clásico alicantino cocinado en fondo de pescado.', available: true },
+      { id: 'paella-bacalao', name: 'PAELLA BACALAO', category: 'Arroces & Paellas', price: 14.00, description: 'Con lascas de bacalao y sofrito tradicional.', available: true },
+      { id: 'paella-pulpo', name: 'PAELLA DE PULPO', category: 'Arroces & Paellas', price: 15.00, description: 'Arroz marinero con pulpo tierno.', available: true },
+      { id: 'paella-rape-gambas', name: 'PAELLA RAPE-GAMBAS', category: 'Arroces & Paellas', price: 14.00, description: 'Con lomos de rape y gambas.', available: true },
+      { id: 'arroz-negro', name: 'ARROZ NEGRO', category: 'Arroces & Paellas', price: 14.00, description: 'Con tinta de calamar y tropezones marineros.', available: true },
+
+      // 4. Platos Caseros & Carnes
+      { id: 'albondigas-guisantes', name: 'ALBÓNDIGAS CON GUISANTES (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Receta casera en salsa.', available: true },
+      { id: 'magra-tomate', name: 'MAGRA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Magra tierna con salsa de tomate casera.', available: true },
+      { id: 'bacalada-tomate', name: 'BACALADA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 25.00, description: 'Venta al peso (por kg) · Con tomate frito tradicional.', available: true },
+      { id: 'judias-jamon', name: 'JUDÍAS CON TAQUITOS DE JAMÓN (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Salteadas con jamón.', available: true },
+      { id: 'berenjenas-rellenas', name: 'BERENJENAS RELLENAS (UND)', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Precio por unidad · Gratinadas al horno.', available: true },
+      { id: 'berenjenas-rebozadas', name: 'BERENJENAS REBOZADAS (KG)', category: 'Platos Caseros & Carnes', price: 17.00, description: 'Venta al peso (por kg) · Crujientes y doradas.', available: true },
+      { id: 'caracoles-salsa', name: 'CARACOLES EN SALSA', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Guisados con salsa especiada tradicional.', available: true },
+      { id: 'carrillada-salsa', name: 'CARRILLADA EN SALSA', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Carrillada tierna en su salsa casera.', available: true },
+      { id: 'codillo-carta', name: 'CODILLO', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Codillo asado listo para llevar.', available: true },
+      { id: 'calamares-salsa', name: 'CALAMARES EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Tiernos en salsa marinera casera.', available: true },
+      { id: 'ternera-salsa', name: 'TERNERA EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Guiso tradicional de ternera.', available: true },
+      { id: 'canelon-gratinado', name: 'CANELÓN GRATINADO', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Con bechamel suave y queso gratinado.', available: true },
+      { id: 'lenguado-patatas', name: 'LENGUADO CON PATATAS Y BERENJENA', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Al horno con guarnición de patatas y berenjena.', available: true },
+
+      // 5. Ensaladas & Marisco
+      { id: 'ensaladilla-rusa', name: 'ENSALADILLA RUSA (KG)', category: 'Ensaladas & Marisco', price: 15.00, description: 'Venta al peso (por kg) · Elaborada a diario en casa.', available: true },
+      { id: 'ensalada-mariscos', name: 'ENSALADA DE MARISCOS', category: 'Ensaladas & Marisco', price: 20.00, description: 'Fresca y abundante con marisco variado.', available: true },
+      { id: 'salpicon-pulpo', name: 'SALPICÓN DE PULPO', category: 'Ensaladas & Marisco', price: 25.00, description: 'Con pulpo cocido, pimiento, cebolla y aliño suave.', available: true },
+      { id: 'ensalada-murciana', name: 'ENSALADA MURCIANA (KG)', category: 'Ensaladas & Marisco', price: 16.00, description: 'Venta al peso (por kg) · Tomate, atún, huevo cocido y aceitunas.', available: true },
+
+      // 6. Postres & Croquetas
+      { id: 'arroz-leche', name: 'ARROZ CON LECHE', category: 'Postres & Croquetas', price: 3.50, description: 'Postre casero cremoso con canela.', available: true },
+      { id: 'natillas', name: 'NATILLAS', category: 'Postres & Croquetas', price: 3.50, description: 'Natillas caseras tradicionales.', available: true },
+      { id: 'croquetas-unidad', name: 'CROQUETAS (UNIDAD)', category: 'Postres & Croquetas', price: 1.00, description: 'Precio por unidad · Elige las unidades que quieras.', available: true },
+
+      // 7. Bebidas
+      { id: 'cerveza-1l', name: 'CERVEZA 1L', category: 'Bebidas', price: 3.50, description: 'Botella de 1 litro bien fría.', available: true },
+      { id: 'botes', name: 'BOTES (REFRESCO / CERVEZA LATA)', category: 'Bebidas', price: 1.50, description: 'Lata fría 33 cl.', available: true },
+      { id: 'agua-grande', name: 'AGUA GRANDE', category: 'Bebidas', price: 1.50, description: 'Botella de agua mineral grande.', available: true },
+      { id: 'agua-pequena', name: 'AGUA PEQUEÑA', category: 'Bebidas', price: 1.20, description: 'Botella de agua mineral pequeña.', available: true },
+      { id: 'cocacola-grande', name: 'COCA-COLA GRANDE', category: 'Bebidas', price: 3.50, description: 'Botella familiar fría.', available: true },
+      { id: 'cocacola-pequena', name: 'COCA-COLA PEQUEÑA', category: 'Bebidas', price: 2.50, description: 'Formato individual frío.', available: true }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        ticket: '#PD-101',
+        customerName: 'Carlos Martínez',
+        phone: '612 345 678',
+        pickupSlot: '13:30',
+        notes: 'Pollo entero bien dorado y 6 croquetas.',
+        status: 'En horno / Preparando',
+        createdAt: '12:55',
+        items: [
+          { name: 'POLLO ENTERO', qty: 1, price: 13.00 },
+          { name: 'PATATAS FRITAS', qty: 1, price: 4.50 },
+          { name: 'CROQUETAS (UNIDAD)', qty: 6, price: 1.00 }
+        ],
+        total: 23.50
+      },
+      {
+        ticket: '#PD-102',
+        customerName: 'Laura Gómez',
+        phone: '699 887 766',
+        pickupSlot: '14:00',
+        notes: 'Encargo Navidades 2026 para recoger el 24 a mediodía.',
+        status: 'Pendiente',
+        createdAt: '13:02',
+        items: [
+          { name: 'PALETILLA DE CORDERO (PIEZA)', qty: 1, price: 45.00 },
+          { name: 'CALDO CON PELOTAS (RACIÓN)', qty: 2, price: 8.00 }
+        ],
+        total: 61.00
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. ESTADO GLOBAL DE LA APLICACIÓN
+    // -----------------------------------------------------------------------
+    let state = {
+      menu: JSON.parse(JSON.stringify(INITIAL_MENU)),
+      cart: [],
+      orders: JSON.parse(JSON.stringify(INITIAL_ORDERS)),
+      ticketCounter: 103,
+      selectedCategory: 'Todo',
+      searchQuery: '',
+      currentView: 'client',
+      backOfficeTab: 'orders',
+      simTime: 'realtime',
+      lastConfirmedOrder: null,
+      customerForm: {
+        name: '',
+        phone: '',
+        pickupSlot: 'En 20 min',
+        notes: ''
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. UTILIDADES Y FORMATEO
+    // -----------------------------------------------------------------------
+    function formatEuro(amount) {
+      return amount.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CONTROLES DE BARRA DEMO (HORARIO, VISTA Y REINICIO)
+    // -----------------------------------------------------------------------
+    function handleSimTimeChange(mode) {
+      state.simTime = mode;
+      const bannerText = document.getElementById('sim-status-text');
+      if (mode === 'realtime') {
+        bannerText.innerHTML = 'Horno encendido · Recogida en <strong>c/ Av. Bruselas, 17</strong> (Playa San Juan) · Tiempo estimado: <strong>20 min</strong>';
+      } else if (mode === 'noon') {
+        bannerText.innerHTML = 'Turno Mediodía (13:30) · Máxima demanda de pollos y paellas · Tiempo estimado: <strong>25–30 min</strong>';
+      } else if (mode === 'night') {
+        bannerText.innerHTML = 'Turno Noche (20:30) · Últimas tandas del día disponibles · Tiempo estimado: <strong>15 min</strong>';
+      }
+      showToast('Horario simulado actualizado');
+    }
+
+    function toggleMainView() {
+      if (state.currentView === 'client') {
+        switchToBackOfficeView();
+      } else {
+        switchToClientView();
+      }
+    }
+
+    function switchToBackOfficeView() {
+      state.currentView = 'backoffice';
+      document.getElementById('client-view').classList.add('hidden');
+      document.getElementById('backoffice-view').classList.remove('hidden');
+      document.getElementById('toggle-view-label').textContent = 'Volver a la carta';
+      renderBackOffice();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToClientView() {
+      state.currentView = 'client';
+      document.getElementById('backoffice-view').classList.add('hidden');
+      document.getElementById('client-view').classList.remove('hidden');
+      document.getElementById('toggle-view-label').textContent = 'Abrir el back office';
+      renderMenu();
+    }
+
+    function resetDemo() {
+      state = {
+        menu: JSON.parse(JSON.stringify(INITIAL_MENU)),
+        cart: [],
+        orders: JSON.parse(JSON.stringify(INITIAL_ORDERS)),
+        ticketCounter: 103,
+        selectedCategory: 'Todo',
+        searchQuery: '',
+        currentView: 'client',
+        backOfficeTab: 'orders',
+        simTime: 'realtime',
+        lastConfirmedOrder: null,
+        customerForm: {
+          name: '',
+          phone: '',
+          pickupSlot: 'En 20 min',
+          notes: ''
+        }
+      };
+
+      document.getElementById('sim-time-select').value = 'realtime';
+      handleSimTimeChange('realtime');
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+
+      switchToClientView();
+      closeCartDrawer();
+      renderCategoryPills();
+      renderMenu();
+      updateCartBadge();
+      renderBackOffice();
+      showToast('Demo reiniciada a los valores originales');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. RENDERIZADO DE CARTA, FILTROS Y BUSCADOR
+    // -----------------------------------------------------------------------
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const isChristmas = cat === 'Especial Navidades 2026';
+        return `
+          <button onclick="filterByCategory('${cat}')"
+            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+              isActive
+                ? 'bg-[#C81E1E] text-white shadow-xs'
+                : isChristmas
+                  ? 'bg-[#FEF9C3] text-gray-900 border border-[#EAB308] hover:bg-[#FACC15]'
+                  : 'bg-white text-gray-700 border border-gray-200 hover:border-[#C81E1E] hover:text-[#C81E1E]'
+            }">
+            ${isChristmas ? '🎄 ' + cat : cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(category) {
+      state.selectedCategory = category;
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function handleSearch(query) {
+      state.searchQuery = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMenu();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderMenu();
+    }
+
+    function getItemCartQty(itemId) {
+      const entry = state.cart.find(c => c.id === itemId);
+      return entry ? entry.qty : 0;
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-sections-container');
+      const categoriesToRender = state.selectedCategory === 'Todo'
+        ? CATEGORIES.filter(c => c !== 'Todo')
+        : [state.selectedCategory];
+
+      let html = '';
+      let totalVisibleItems = 0;
+
+      categoriesToRender.forEach(category => {
+        const items = state.menu.filter(item => {
+          const matchesCat = item.category === category;
+          const matchesQuery = !state.searchQuery ||
+            item.name.toLowerCase().includes(state.searchQuery) ||
+            (item.description && item.description.toLowerCase().includes(state.searchQuery));
+          return matchesCat && matchesQuery;
+        });
+
+        if (items.length === 0) return;
+        totalVisibleItems += items.length;
+
+        html += `
+          <section>
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-2 border-b border-gray-100">
+              <h2 class="font-serif text-2xl font-bold text-gray-900">
+                ${category === 'Especial Navidades 2026' ? '🎄 ' + category : category}
+              </h2>
+              ${category === 'Especial Navidades 2026' ? `
+                <span class="bg-[#FACC15] text-gray-900 text-xs font-extrabold px-3 py-1 rounded-full">
+                  Reservas: 965 15 61 57 · 666 89 51 99
+                </span>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-6">
+              ${items.map(item => {
+                const qty = getItemCartQty(item.id);
+                return `
+                  <div class="flex items-start justify-between gap-4 pb-5 border-b border-gray-100/90 ${!item.available ? 'opacity-55' : ''}">
+                    <!-- Izquierda: Nombre en mayúsculas + descripción breve -->
+                    <div class="pr-2">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <h3 class="font-bold text-sm sm:text-[15px] tracking-wide text-gray-900 uppercase">
+                          ${item.name}
+                        </h3>
+                        ${!item.available ? `
+                          <span class="text-[10px] font-bold uppercase tracking-wider bg-red-100 text-[#C81E1E] px-2 py-0.5 rounded-full">
+                            Agotado hoy
+                          </span>
+                        ` : ''}
+                      </div>
+                      ${item.description ? `
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+                          ${item.description}
+                        </p>
+                      ` : ''}
+                    </div>
+
+                    <!-- Derecha: Precio en € y botón Añadir + / Contador rápido -->
+                    <div class="flex flex-col items-end shrink-0">
+                      <span class="font-extrabold text-sm sm:text-base text-gray-900">
+                        ${formatEuro(item.price)}
+                      </span>
+
+                      ${!item.available ? `
+                        <button disabled
+                          class="mt-2 px-3.5 py-1 rounded-full text-xs font-medium border border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed">
+                          No disponible
+                        </button>
+                      ` : qty === 0 ? `
+                        <button onclick="addToCart('${item.id}')"
+                          class="mt-2 px-3.5 py-1 rounded-full text-xs font-bold border border-[#C81E1E] text-[#C81E1E] hover:bg-[#C81E1E] hover:text-white active:scale-95 transition cursor-pointer">
+                          Añadir +
+                        </button>
+                      ` : `
+                        <div class="mt-2 inline-flex items-center bg-[#C81E1E] text-white rounded-full px-1.5 py-0.5 shadow-xs">
+                          <button onclick="updateCartQty('${item.id}', -1)"
+                            class="w-6 h-6 rounded-full hover:bg-[#B91C1C] flex items-center justify-center text-xs font-bold cursor-pointer"
+                            aria-label="Restar unidad">
+                            −
+                          </button>
+                          <span class="px-2 text-xs font-extrabold text-[#FACC15] min-w-[20px] text-center">${qty}</span>
+                          <button onclick="updateCartQty('${item.id}', 1)"
+                            class="w-6 h-6 rounded-full hover:bg-[#B91C1C] flex items-center justify-center text-xs font-bold cursor-pointer"
+                            aria-label="Sumar unidad">
+                            +
+                          </button>
+                        </div>
+                      `}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      if (totalVisibleItems === 0) {
+        html = `
+          <div class="text-center py-16 bg-gray-50 rounded-3xl border border-gray-200/70">
+            <p class="font-serif text-xl font-bold text-gray-900">No encontramos platos con "${state.searchQuery}"</p>
+            <p class="text-sm text-gray-500 mt-1">Prueba buscando "pollo", "patatas", "alioli" o "croquetas".</p>
+            <button onclick="clearSearch(); filterByCategory('Todo');"
+              class="mt-4 px-4 py-2 bg-[#C81E1E] text-white text-xs font-bold rounded-full cursor-pointer">
+              Ver toda la carta
+            </button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. CARRITO DE PEDIDO PARA RECOGIDA (DRAWER LATERAL)
+    // -----------------------------------------------------------------------
+    function addToCart(itemId) {
+      const product = state.menu.find(m => m.id === itemId);
+      if (!product || !product.available) return;
+
+      state.lastConfirmedOrder = null;
+      const existing = state.cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: itemId, qty: 1 });
+      }
+
+      updateCartBadge();
+      renderMenu();
+      renderCartDrawer();
+      showToast(`Añadido: ${product.name}`);
+    }
+
+    function updateCartQty(itemId, delta) {
+      const idx = state.cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+
+      updateCartBadge();
+      renderMenu();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(itemId) {
+      state.cart = state.cart.filter(c => c.id !== itemId);
+      updateCartBadge();
+      renderMenu();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('header-cart-count').textContent = totalItems;
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        backdrop.classList.add('hidden');
+      }, 280);
+    }
+
+    function getCartDetails() {
+      return state.cart.map(entry => {
+        const product = state.menu.find(m => m.id === entry.id);
+        return {
+          ...product,
+          qty: entry.qty,
+          subtotal: product ? product.price * entry.qty : 0
+        };
+      }).filter(item => item && item.id);
+    }
+
+    function syncCustomerForm(field, value) {
+      state.customerForm[field] = value;
+    }
+
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-body');
+      const footer = document.getElementById('cart-footer');
+
+      // Caso A: Mostrar ticket tras confirmar pedido simulado
+      if (state.lastConfirmedOrder) {
+        const order = state.lastConfirmedOrder;
+        const waLines = [
+          `Hola El Pollo Dorado, acabo de hacer el pedido *${order.ticket}* para recoger:`,
+          ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`),
+          `*Total:* ${formatEuro(order.total)}`,
+          `*Recogida:* ${order.pickupSlot}`,
+          `*Nombre:* ${order.customerName} (${order.phone})`
+        ];
+        if (order.notes) waLines.push(`*Notas:* ${order.notes}`);
+        const waText = encodeURIComponent(waLines.join('\n'));
+
+        body.innerHTML = `
+          <div class="bg-[#FEF9C3]/70 border border-[#EAB308] rounded-2xl p-5 text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-[#C81E1E] text-[#FACC15] flex items-center justify-center mx-auto text-xl font-extrabold">
+              ✓
+            </div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-gray-900 bg-[#FACC15] px-2.5 py-0.5 rounded-full">
+              Pedido Simulado Confirmado
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-gray-900">Ticket ${order.ticket}</h3>
+            <p class="text-xs text-gray-700">
+              Enviado al Back Office de cocina · Recogida prevista: <strong>${order.pickupSlot}</strong>
+            </p>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-3 text-sm">
+            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-200 pb-2">
+              <span>Cliente: <strong class="text-gray-900">${order.customerName}</strong></span>
+              <span>Tel: <strong class="text-gray-900">${order.phone}</strong></span>
+            </div>
+            <ul class="space-y-2">
+              ${order.items.map(i => `
+                <li class="flex justify-between text-xs">
+                  <span class="text-gray-700"><strong>${i.qty}x</strong> ${i.name}</span>
+                  <span class="font-semibold text-gray-900">${formatEuro(i.price * i.qty)}</span>
+                </li>
+              `).join('')}
+            </ul>
+            ${order.notes ? `
+              <div class="text-xs bg-[#FEF9C3] text-gray-900 border border-[#EAB308]/50 rounded-xl p-2.5">
+                <strong>Nota para el asador:</strong> ${order.notes}
+              </div>
+            ` : ''}
+            <div class="flex justify-between items-center pt-2 border-t border-gray-200 font-bold text-base">
+              <span>Total a pagar al recoger</span>
+              <span class="text-[#C81E1E] font-extrabold">${formatEuro(order.total)}</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition">
+              <span>Enviar pedido por WhatsApp (666 89 51 99)</span>
+              <span>↗</span>
+            </a>
+            <button onclick="switchToBackOfficeView(); closeCartDrawer();"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-xs transition cursor-pointer">
+              Ver este pedido en el Back Office →
+            </button>
+          </div>
+        `;
+
+        footer.innerHTML = `
+          <button onclick="startNewOrder()"
+            class="w-full py-2.5 px-4 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 font-semibold text-sm transition cursor-pointer">
+            Hacer otro pedido de prueba
+          </button>
+        `;
+        return;
+      }
+
+      // Caso B: Carrito vacío
+      const items = getCartDetails();
+      if (items.length === 0) {
+        body.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-full bg-[#FEF9C3] border-2 border-[#C81E1E] flex items-center justify-center text-2xl mb-3">
+              🍗
+            </div>
+            <h3 class="font-bold text-base text-gray-900">Tu pedido está vacío</h3>
+            <p class="text-xs text-gray-500 max-w-xs mt-1">
+              Añade pollos asados, arroces, comida casera o platos del Especial Navidades 2026 para recoger en c/ Av. Bruselas, 17.
+            </p>
+            <button onclick="closeCartDrawer()"
+              class="mt-5 px-5 py-2 rounded-full bg-[#C81E1E] text-white text-xs font-bold cursor-pointer">
+              Explorar la carta
+            </button>
+          </div>
+        `;
+        footer.innerHTML = `
+          <div class="text-center text-xs text-gray-400">
+            Recogida en local · Pago en tienda al recoger
+          </div>
+        `;
+        return;
+      }
+
+      // Caso C: Carrito con productos + formulario de recogida
+      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+      const slots = ['En 20 min', '13:30', '14:00', '14:30', '20:30', '21:00'];
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Productos seleccionados</span>
+            <span class="text-xs text-gray-500">${items.reduce((s, i) => s + i.qty, 0)} uds</span>
+          </div>
+          ${items.map(item => `
+            <div class="flex items-center justify-between gap-3 bg-gray-50 border border-gray-200/80 rounded-2xl p-3">
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-gray-900 truncate">${item.name}</div>
+                <div class="text-xs text-gray-500 mt-0.5">${formatEuro(item.price)} / ud</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center bg-white border border-gray-200 rounded-full px-1 py-0.5">
+                  <button onclick="updateCartQty('${item.id}', -1)"
+                    class="w-6 h-6 rounded-full hover:bg-gray-100 text-xs font-bold cursor-pointer">−</button>
+                  <span class="px-2 text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartQty('${item.id}', 1)"
+                    class="w-6 h-6 rounded-full hover:bg-gray-100 text-xs font-bold cursor-pointer">+</button>
+                </div>
+                <button onclick="removeFromCart('${item.id}')" title="Eliminar"
+                  class="text-gray-400 hover:text-red-600 text-xs px-1 cursor-pointer">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-gray-100">
+          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700">
+            Franja horaria de recogida en tienda
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            ${slots.map(slot => {
+              const selected = state.customerForm.pickupSlot === slot;
+              return `
+                <button type="button" onclick="selectPickupSlot('${slot}')"
+                  class="py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                    selected
+                      ? 'bg-[#FACC15] text-gray-900 border-[#EAB308] shadow-xs'
+                      : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
+                  }">
+                  ${slot}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <form id="checkout-form" onsubmit="confirmOrder(event)" class="space-y-3 pt-2 border-t border-gray-100">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Tu nombre *</label>
+            <input type="text" required value="${state.customerForm.name}"
+              oninput="syncCustomerForm('name', this.value)"
+              placeholder="Ej. María García"
+              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Teléfono móvil *</label>
+            <input type="tel" required value="${state.customerForm.phone}"
+              oninput="syncCustomerForm('phone', this.value)"
+              placeholder="Ej. 600 123 456"
+              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notas para el asador (opcional)</label>
+            <textarea rows="2" oninput="syncCustomerForm('notes', this.value)"
+              placeholder="Ej. Pollo bien dorado, extra salsa..."
+              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]">${state.customerForm.notes}</textarea>
+          </div>
+        </form>
+      `;
+
+      footer.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-sm font-medium text-gray-600">Total (pago al recoger)</span>
+          <span class="text-xl font-extrabold text-[#C81E1E]">${formatEuro(total)}</span>
+        </div>
+        <button type="submit" form="checkout-form"
+          class="w-full py-3.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-sm transition cursor-pointer">
+          Confirmar Pedido para Recogida (Simulado)
+        </button>
+      `;
+    }
+
+    function selectPickupSlot(slot) {
+      state.customerForm.pickupSlot = slot;
+      renderCartDrawer();
+    }
+
+    function confirmOrder(event) {
+      event.preventDefault();
+      const items = getCartDetails();
+      if (items.length === 0) return;
+
+      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 5);
+
+      const newOrder = {
+        ticket: `#PD-${state.ticketCounter++}`,
+        customerName: state.customerForm.name.trim() || 'Cliente Demo',
+        phone: state.customerForm.phone.trim() || '600 000 000',
+        pickupSlot: state.customerForm.pickupSlot,
+        notes: state.customerForm.notes.trim(),
+        status: 'Pendiente',
+        createdAt: timeStr,
+        items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        total
+      };
+
+      state.orders.unshift(newOrder);
+      state.lastConfirmedOrder = newOrder;
+      state.cart = [];
+      state.customerForm.notes = '';
+
+      updateCartBadge();
+      renderMenu();
+      renderCartDrawer();
+      renderBackOffice();
+      showToast(`Pedido ${newOrder.ticket} confirmado`);
+    }
+
+    function startNewOrder() {
+      state.lastConfirmedOrder = null;
+      renderCartDrawer();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. BACK OFFICE (GESTIÓN DE PEDIDOS Y CARTA EN VIVO)
+    // -----------------------------------------------------------------------
+    function switchBackOfficeTab(tab) {
+      state.backOfficeTab = tab;
+      const ordersBtn = document.getElementById('bo-tab-orders-btn');
+      const menuBtn = document.getElementById('bo-tab-menu-btn');
+      const ordersPanel = document.getElementById('bo-orders-panel');
+      const menuPanel = document.getElementById('bo-menu-panel');
+
+      if (tab === 'orders') {
+        ordersBtn.className = 'px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
+        menuBtn.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
+        ordersPanel.classList.remove('hidden');
+        menuPanel.classList.add('hidden');
+      } else {
+        menuBtn.className = 'px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
+        ordersBtn.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
+        menuPanel.classList.remove('hidden');
+        ordersPanel.classList.add('hidden');
+      }
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Pendiente':
+          return 'bg-[#FEF9C3] text-gray-900 border-[#EAB308]';
+        case 'En horno / Preparando':
+          return 'bg-red-100 text-[#C81E1E] border-red-200';
+        case 'Listo para recoger':
+          return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Entregado':
+          return 'bg-gray-100 text-gray-600 border-gray-200';
+        default:
+          return 'bg-gray-100 text-gray-800';
+      }
+    }
+
+    function updateOrderStatus(ticket, newStatus) {
+      const order = state.orders.find(o => o.ticket === ticket);
+      if (!order) return;
+      order.status = newStatus;
+      renderBackOffice();
+      showToast(`Pedido ${ticket} → ${newStatus}`);
+    }
+
+    function savePriceFromInput(itemId) {
+      const inputEl = document.getElementById(`price-input-${itemId}`);
+      if (!inputEl) return;
+      updateItemPrice(itemId, inputEl.value);
+    }
+
+    function handlePriceKeydown(event, itemId) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        savePriceFromInput(itemId);
+      }
+    }
+
+    function updateItemPrice(itemId, newPriceStr) {
+      const normalized = String(newPriceStr).replace(',', '.');
+      const parsed = parseFloat(normalized);
+      if (isNaN(parsed) || parsed < 0) {
+        showToast('Introduce un precio válido');
+        return;
+      }
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      item.price = parsed;
+      renderMenu();
+      renderBackOffice();
+      showToast(`Precio guardado: ${item.name} → ${formatEuro(parsed)}`);
+    }
+
+    function toggleItemAvailability(itemId) {
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item) return;
+      item.available = !item.available;
+      if (!item.available) {
+        state.cart = state.cart.filter(c => c.id !== itemId);
+        updateCartBadge();
+      }
+      renderBackOffice();
+      renderMenu();
+      showToast(`${item.name}: ${item.available ? 'Disponible' : 'Marcado como Agotado'}`);
+    }
+
+    function handleAddMenuItem(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('new-item-name');
+      const catInput = document.getElementById('new-item-category');
+      const priceInput = document.getElementById('new-item-price');
+      const descInput = document.getElementById('new-item-desc');
+
+      const name = nameInput.value.trim().toUpperCase();
+      const price = parseFloat(priceInput.value);
+      if (!name || isNaN(price)) return;
+
+      const newItem = {
+        id: 'custom-' + Date.now(),
+        name,
+        category: catInput.value,
+        price,
+        description: descInput.value.trim(),
+        available: true
+      };
+
+      state.menu.unshift(newItem);
+      nameInput.value = '';
+      priceInput.value = '';
+      descInput.value = '';
+
+      renderBackOffice();
+      renderMenu();
+      showToast(`Plato "${name}" añadido a la carta`);
+    }
+
+    function renderBackOffice() {
+      document.getElementById('bo-orders-count').textContent = state.orders.length;
+
+      const ordersList = document.getElementById('bo-orders-list');
+      const statuses = ['Pendiente', 'En horno / Preparando', 'Listo para recoger', 'Entregado'];
+
+      ordersList.innerHTML = state.orders.map(order => `
+        <div class="bg-white border border-gray-200 rounded-2xl p-5 flex flex-col justify-between shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
+              <div>
+                <span class="font-extrabold text-base text-gray-900">${order.ticket}</span>
+                <span class="text-xs text-gray-400 ml-1.5">Recibido ${order.createdAt}</span>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${getStatusBadgeClass(order.status)}">
+                ${order.status}
+              </span>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs">
+              <div>
+                <div class="font-bold text-gray-900">${order.customerName}</div>
+                <div class="text-gray-500">${order.phone}</div>
+              </div>
+              <div class="text-right">
+                <span class="text-[11px] uppercase text-gray-400 block">Recogida</span>
+                <span class="font-extrabold text-gray-900 bg-[#FACC15] px-2 py-0.5 rounded-md">${order.pickupSlot}</span>
+              </div>
+            </div>
+
+            <ul class="mt-4 space-y-1.5 text-xs border-t border-gray-100 pt-3">
+              ${order.items.map(i => `
+                <li class="flex justify-between">
+                  <span class="text-gray-700"><strong>${i.qty}x</strong> ${i.name}</span>
+                  <span class="font-medium text-gray-900">${formatEuro(i.price * i.qty)}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            ${order.notes ? `
+              <div class="mt-3 text-xs bg-[#FEF9C3]/70 text-gray-900 border border-[#EAB308]/50 rounded-xl p-2.5">
+                <strong>Nota:</strong> ${order.notes}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-gray-100 space-y-3">
+            <div class="flex justify-between items-center text-sm font-bold">
+              <span class="text-gray-500 font-medium text-xs">Total pedido</span>
+              <span class="text-[#C81E1E] font-extrabold">${formatEuro(order.total)}</span>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 mb-1">Cambiar estado en cocina:</label>
+              <select onchange="updateOrderStatus('${order.ticket}', this.value)"
+                class="w-full text-xs font-semibold bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-[#C81E1E] cursor-pointer">
+                ${statuses.map(st => `
+                  <option value="${st}" ${order.status === st ? 'selected' : ''}>${st}</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const tableBody = document.getElementById('bo-menu-table-body');
+      tableBody.innerHTML = state.menu.map(item => `
+        <tr class="hover:bg-red-50/30 transition">
+          <td class="py-3.5 px-4">
+            <div class="font-bold text-gray-900 text-xs sm:text-sm">${item.name}</div>
+            ${item.description ? `<div class="text-xs text-gray-500 line-clamp-1">${item.description}</div>` : ''}
+          </td>
+          <td class="py-3.5 px-4 text-xs text-gray-600 whitespace-nowrap">
+            ${item.category}
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <div class="relative inline-flex items-center">
+                <input id="price-input-${item.id}" type="number" step="0.10" min="0" value="${item.price.toFixed(2)}"
+                  onchange="savePriceFromInput('${item.id}')"
+                  onkeydown="handlePriceKeydown(event, '${item.id}')"
+                  class="w-24 pl-2.5 pr-6 py-1.5 text-xs font-extrabold text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#C81E1E]" />
+                <span class="absolute right-2.5 text-xs font-bold text-gray-500 pointer-events-none">€</span>
+              </div>
+              <button type="button" onclick="savePriceFromInput('${item.id}')"
+                class="px-2.5 py-1.5 rounded-lg bg-[#FACC15] hover:bg-[#EAB308] text-gray-900 font-bold text-xs transition cursor-pointer">
+                Aplicar
+              </button>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <button onclick="toggleItemAvailability('${item.id}')"
+              class="px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                item.available
+                  ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                  : 'bg-red-100 text-[#C81E1E] hover:bg-red-200'
+              }">
+              ${item.available ? '● Disponible' : '✕ Agotado'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      renderMenu();
+      updateCartBadge();
+      renderBackOffice();
+    });
+  </script>
+</body>
+</html>
