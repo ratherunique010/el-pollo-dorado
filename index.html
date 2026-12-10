@@ -64,7 +64,7 @@
         </span>
       </div>
 
-      <!-- Derecha: Selector de turno, Back Office y Reiniciar -->
+      <!-- Derecha: Selector de turno (sin botones internos visibles al público) -->
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <div class="flex items-center gap-1.5">
           <label for="sim-time-select" class="text-zinc-400 hidden sm:inline">Turno:</label>
@@ -75,17 +75,6 @@
             <option value="night">Noche (20:30 · Turno cena)</option>
           </select>
         </div>
-
-        <button id="toggle-view-btn" onclick="toggleMainView()"
-          class="bg-[#C81E1E] hover:bg-[#B91C1C] text-white border border-red-500/40 rounded-lg px-3 py-1 font-semibold transition flex items-center gap-1.5 cursor-pointer">
-          <span id="toggle-view-label">Abrir el back office</span>
-          <span aria-hidden="true">↗</span>
-        </button>
-
-        <button onclick="resetDemo()"
-          class="bg-zinc-800/90 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-lg px-2.5 py-1 font-medium transition cursor-pointer">
-          Restaurar carta
-        </button>
       </div>
     </div>
   </div>
@@ -315,43 +304,45 @@
         </h1>
       </div>
 
-      <button onclick="switchToClientView()"
-        class="self-start sm:self-auto bg-gray-900 hover:bg-gray-800 text-white text-sm font-semibold px-4 py-2.5 rounded-full transition cursor-pointer">
-        ← Volver a la Carta del Cliente
-      </button>
+      <div class="flex items-center gap-2.5 self-start sm:self-auto">
+        <button onclick="resetDemo()"
+          class="bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition cursor-pointer">
+          Restaurar carta
+        </button>
+        <button onclick="switchToClientView()"
+          class="bg-gray-900 hover:bg-gray-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition cursor-pointer">
+          ← Volver a la Carta del Cliente
+        </button>
+      </div>
     </div>
 
     <!-- Pestañas del Back Office -->
     <div class="flex items-center gap-2 mt-6 border-b border-gray-200 pb-4">
       <button id="bo-tab-orders-btn" onclick="switchBackOfficeTab('orders')"
-        class="px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer">
-        Pedidos Recibidos (<span id="bo-orders-count">0</span>)
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer">
+        Pedidos recibidos (<span id="bo-orders-count">2</span>)
       </button>
       <button id="bo-tab-menu-btn" onclick="switchBackOfficeTab('menu')"
-        class="px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer">
-        Gestión de Carta &amp; Precios
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer">
+        Gestión de Carta, Precios y Stock
       </button>
     </div>
 
-    <!-- Sub-pestaña 1: Pedidos Recibidos -->
+    <!-- Subvista 1: Pedidos Recibidos -->
     <div id="bo-orders-panel" class="mt-6">
-      <div class="flex items-center justify-between mb-4">
-        <p class="text-sm text-gray-600">
-          Los pedidos confirmados desde la carta aparecen aquí al instante para controlar el pase de horno.
-        </p>
-      </div>
       <div id="bo-orders-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
 
-    <!-- Sub-pestaña 2: Gestión de Carta y Precios -->
+    <!-- Subvista 2: Gestión de Carta, Precios y Disponibilidad -->
     <div id="bo-menu-panel" class="hidden mt-6 space-y-8">
-      <div class="bg-[#FEF2F2]/60 border border-red-100 rounded-2xl p-5 sm:p-6">
-        <h2 class="font-bold text-base text-gray-900 mb-3">Añadir nuevo plato o sugerencia del día</h2>
+      <!-- Formulario para añadir nuevo plato -->
+      <div class="bg-[#FEF9C3]/50 border border-[#EAB308]/50 rounded-2xl p-5 sm:p-6">
+        <h3 class="font-bold text-base text-gray-900 mb-3">Añadir nuevo plato o encargo a la carta</h3>
         <form onsubmit="handleAddMenuItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          <input id="new-item-name" type="text" required placeholder="Nombre (ej. Pollo Picante)"
-            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          <input id="new-item-name" type="text" required placeholder="Nombre del plato (ej. PAELLA MIXTA)"
+            class="bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#C81E1E]" />
           <select id="new-item-category"
-            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]">
+            class="bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#C81E1E]">
             <option value="Especial Navidades 2026">Especial Navidades 2026</option>
             <option value="Pollos & Combinados">Pollos &amp; Combinados</option>
             <option value="Arroces & Paellas">Arroces &amp; Paellas</option>
@@ -360,30 +351,27 @@
             <option value="Postres & Croquetas">Postres &amp; Croquetas</option>
             <option value="Bebidas">Bebidas</option>
           </select>
-          <input id="new-item-price" type="number" step="0.10" min="0.50" required placeholder="Precio € (ej. 13.00)"
-            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-          <input id="new-item-desc" type="text" placeholder="Descripción o formato (ej. Ración / kg)"
-            class="px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
+          <input id="new-item-price" type="number" step="0.10" min="0.50" required placeholder="Precio (€)"
+            class="bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#C81E1E]" />
+          <input id="new-item-desc" type="text" placeholder="Descripción corta (opcional)"
+            class="bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#C81E1E]" />
           <button type="submit"
-            class="bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm px-4 py-2 rounded-xl transition cursor-pointer">
-            + Publicar en Carta
+            class="bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm rounded-xl px-4 py-2 transition cursor-pointer">
+            + Añadir plato
           </button>
         </form>
       </div>
 
-      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
-        <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-bold text-gray-700">Edita cualquier precio directamente y pulsa "Aplicar" o presiona Enter:</span>
-          <span class="text-[11px] font-semibold text-[#C81E1E]">Los cambios se reflejan al instante en la carta del cliente</span>
-        </div>
+      <!-- Listado editable de productos -->
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-gray-50/60 border-b border-gray-200 text-xs uppercase text-gray-500">
-                <th class="py-3.5 px-4 font-semibold">Producto</th>
-                <th class="py-3.5 px-4 font-semibold">Categoría</th>
-                <th class="py-3.5 px-4 font-semibold">Precio (€)</th>
-                <th class="py-3.5 px-4 font-semibold">Disponibilidad</th>
+              <tr class="bg-gray-50 border-b border-gray-200 text-xs font-bold uppercase text-gray-500">
+                <th class="py-3.5 px-4">Plato</th>
+                <th class="py-3.5 px-4">Categoría</th>
+                <th class="py-3.5 px-4">Precio (€)</th>
+                <th class="py-3.5 px-4">Estado</th>
               </tr>
             </thead>
             <tbody id="bo-menu-table-body" class="divide-y divide-gray-100 text-sm"></tbody>
@@ -627,7 +615,11 @@
       state.currentView = 'backoffice';
       document.getElementById('client-view').classList.add('hidden');
       document.getElementById('backoffice-view').classList.remove('hidden');
-      document.getElementById('toggle-view-label').textContent = 'Volver a la carta';
+      const toggleLabel = document.getElementById('toggle-view-label');
+      if (toggleLabel) toggleLabel.textContent = 'Volver a la carta';
+      if (window.location.hash !== '#backoffice') {
+        history.replaceState(null, '', '#backoffice');
+      }
       renderBackOffice();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -636,67 +628,57 @@
       state.currentView = 'client';
       document.getElementById('backoffice-view').classList.add('hidden');
       document.getElementById('client-view').classList.remove('hidden');
-      document.getElementById('toggle-view-label').textContent = 'Abrir el back office';
+      const toggleLabel = document.getElementById('toggle-view-label');
+      if (toggleLabel) toggleLabel.textContent = 'Abrir el back office';
+      if (window.location.hash === '#backoffice') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
       renderMenu();
+    }
+
+    function checkPrivateBackOfficeRoute() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#backoffice' || params.get('admin') === '1' || params.get('backoffice') === '1') {
+        switchToBackOfficeView();
+      }
     }
 
     function resetDemo() {
-      state = {
-        menu: JSON.parse(JSON.stringify(INITIAL_MENU)),
-        cart: [],
-        orders: JSON.parse(JSON.stringify(INITIAL_ORDERS)),
-        ticketCounter: 103,
-        selectedCategory: 'Todo',
-        searchQuery: '',
-        currentView: 'client',
-        backOfficeTab: 'orders',
-        simTime: 'realtime',
-        lastConfirmedOrder: null,
-        customerForm: {
-          name: '',
-          phone: '',
-          pickupSlot: 'En 20 min',
-          notes: ''
-        }
+      state.menu = JSON.parse(JSON.stringify(INITIAL_MENU));
+      state.cart = [];
+      state.orders = JSON.parse(JSON.stringify(INITIAL_ORDERS));
+      state.ticketCounter = 103;
+      state.selectedCategory = 'Todo';
+      state.searchQuery = '';
+      state.lastConfirmedOrder = null;
+      state.customerForm = {
+        name: '',
+        phone: '',
+        pickupSlot: 'En 20 min',
+        paymentMethod: 'pickup',
+        cardLast4: '',
+        notes: ''
       };
-
-      document.getElementById('sim-time-select').value = 'realtime';
+      const searchInput = document.getElementById('search-input');
+      if (searchInput) searchInput.value = '';
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      const timeSelect = document.getElementById('sim-time-select');
+      if (timeSelect) timeSelect.value = 'realtime';
       handleSimTimeChange('realtime');
-      document.getElementById('search-input').value = '';
-      document.getElementById('clear-search-btn').classList.add('hidden');
 
-      switchToClientView();
-      closeCartDrawer();
       renderCategoryPills();
       renderMenu();
       updateCartBadge();
+      renderCartDrawer();
       renderBackOffice();
-      showToast('Carta y pedidos restaurados');
+      showToast('Carta y datos restaurados');
     }
 
     // -----------------------------------------------------------------------
-    // 5. RENDERIZADO DE CARTA, FILTROS Y BUSCADOR
+    // 5. RENDERIZADO DE FILTROS Y CARTA DEL CLIENTE
     // -----------------------------------------------------------------------
-    function renderCategoryPills() {
-      const container = document.getElementById('category-pills');
-      container.innerHTML = CATEGORIES.map(cat => {
-        const isActive = state.selectedCategory === cat;
-        const isChristmas = cat === 'Especial Navidades 2026';
-        return `
-          <button onclick="filterByCategory('${cat}')"
-            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
-              isActive
-                ? 'bg-[#C81E1E] text-white shadow-xs'
-                : isChristmas
-                  ? 'bg-[#FEF9C3] text-gray-900 border border-[#EAB308] hover:bg-[#FACC15]'
-                  : 'bg-white text-gray-700 border border-gray-200 hover:border-[#C81E1E] hover:text-[#C81E1E]'
-            }">
-            ${isChristmas ? '🎄 ' + cat : cat}
-          </button>
-        `;
-      }).join('');
-    }
-
     function filterByCategory(category) {
       state.selectedCategory = category;
       renderCategoryPills();
@@ -715,108 +697,133 @@
     }
 
     function clearSearch() {
-      state.searchQuery = '';
       document.getElementById('search-input').value = '';
-      document.getElementById('clear-search-btn').classList.add('hidden');
-      renderMenu();
+      handleSearch('');
     }
 
-    function getItemCartQty(itemId) {
-      const entry = state.cart.find(c => c.id === itemId);
-      return entry ? entry.qty : 0;
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.selectedCategory === cat;
+        const isChristmas = cat === 'Especial Navidades 2026';
+        let btnClass = 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-transparent';
+
+        if (isActive) {
+          btnClass = 'bg-[#18181B] text-white border border-[#18181B] shadow-2xs';
+        } else if (isChristmas) {
+          btnClass = 'bg-[#FEF9C3] text-gray-900 border border-[#EAB308] hover:bg-[#FACC15]';
+        }
+
+        return `
+          <button onclick="filterByCategory('${cat}')"
+            class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${btnClass}">
+            ${isChristmas ? '🎄 ' + cat : cat}
+          </button>
+        `;
+      }).join('');
     }
 
     function renderMenu() {
       const container = document.getElementById('menu-sections-container');
+      if (!container) return;
+      const query = state.searchQuery;
+
+      const filteredItems = state.menu.filter(item => {
+        const matchesCat = state.selectedCategory === 'Todo' || item.category === state.selectedCategory;
+        const matchesQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query)) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filteredItems.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 bg-gray-50 rounded-3xl border border-gray-200">
+            <p class="font-serif text-xl font-bold text-gray-800">No encontramos platos con "${state.searchQuery}"</p>
+            <p class="text-sm text-gray-500 mt-1">Prueba con otro término o revisa todas las categorías.</p>
+            <button onclick="clearSearch(); filterByCategory('Todo');"
+              class="mt-4 bg-[#C81E1E] text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer">
+              Ver toda la carta
+            </button>
+          </div>
+        `;
+        return;
+      }
+
       const categoriesToRender = state.selectedCategory === 'Todo'
         ? CATEGORIES.filter(c => c !== 'Todo')
         : [state.selectedCategory];
 
       let html = '';
-      let totalVisibleItems = 0;
+      categoriesToRender.forEach(cat => {
+        const itemsInCat = filteredItems.filter(i => i.category === cat);
+        if (itemsInCat.length === 0) return;
 
-      categoriesToRender.forEach(category => {
-        const items = state.menu.filter(item => {
-          const matchesCat = item.category === category;
-          const matchesQuery = !state.searchQuery ||
-            item.name.toLowerCase().includes(state.searchQuery) ||
-            (item.description && item.description.toLowerCase().includes(state.searchQuery));
-          return matchesCat && matchesQuery;
-        });
-
-        if (items.length === 0) return;
-        totalVisibleItems += items.length;
+        const isChristmas = cat === 'Especial Navidades 2026';
 
         html += `
-          <section>
-            <div class="flex items-center justify-between flex-wrap gap-2 mb-6 pb-2 border-b border-gray-100">
-              <h2 class="font-serif text-2xl font-bold text-gray-900">
-                ${category === 'Especial Navidades 2026' ? '🎄 ' + category : category}
-              </h2>
-              ${category === 'Especial Navidades 2026' ? `
-                <span class="bg-[#FACC15] text-gray-900 text-xs font-extrabold px-3 py-1 rounded-full">
-                  Reservas: 965 15 61 57 · 666 89 51 99
-                </span>
-              ` : ''}
+          <section class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 ${isChristmas ? 'border-[#EAB308]' : 'border-gray-900'} pb-2">
+              <div class="flex items-center gap-2.5">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-gray-900">
+                  ${isChristmas ? '🎄 ' + cat : cat}
+                </h2>
+                ${isChristmas ? '<span class="bg-[#C81E1E] text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Por encargo</span>' : ''}
+              </div>
+              <span class="text-xs font-semibold text-gray-400">${itemsInCat.length} opciones</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-6">
-              ${items.map(item => {
-                const qty = getItemCartQty(item.id);
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
+              ${itemsInCat.map(item => {
+                const cartEntry = state.cart.find(c => c.id === item.id);
+                const qty = cartEntry ? cartEntry.qty : 0;
+
                 return `
-                  <div class="flex items-start justify-between gap-4 pb-5 border-b border-gray-100/90 ${!item.available ? 'opacity-55' : ''}">
-                    <!-- Izquierda: Nombre en mayúsculas + descripción breve -->
-                    <div class="pr-2">
+                  <article class="group flex items-start justify-between gap-4 p-4 rounded-2xl border ${
+                    item.available
+                      ? 'border-gray-100 hover:border-red-200 hover:bg-red-50/20'
+                      : 'border-gray-100 bg-gray-50/70 opacity-65'
+                  } transition">
+                    <div class="space-y-1">
                       <div class="flex items-center gap-2 flex-wrap">
-                        <h3 class="font-bold text-sm sm:text-[15px] tracking-wide text-gray-900 uppercase">
+                        <h3 class="font-bold text-sm sm:text-base text-gray-900 group-hover:text-[#C81E1E] transition">
                           ${item.name}
                         </h3>
-                        ${!item.available ? `
-                          <span class="text-[10px] font-bold uppercase tracking-wider bg-red-100 text-[#C81E1E] px-2 py-0.5 rounded-full">
-                            Agotado hoy
-                          </span>
-                        ` : ''}
+                        ${!item.available ? '<span class="bg-gray-200 text-gray-700 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full">Agotado hoy</span>' : ''}
                       </div>
-                      ${item.description ? `
-                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">
-                          ${item.description}
-                        </p>
-                      ` : ''}
+                      ${item.description ? `<p class="text-xs sm:text-sm text-gray-500 leading-relaxed">${item.description}</p>` : ''}
+                      <div class="pt-1 font-extrabold text-sm sm:text-base text-gray-900">
+                        ${formatEuro(item.price)}
+                      </div>
                     </div>
 
-                    <!-- Derecha: Precio en € y botón Añadir + / Contador rápido -->
-                    <div class="flex flex-col items-end shrink-0">
-                      <span class="font-extrabold text-sm sm:text-base text-gray-900">
-                        ${formatEuro(item.price)}
-                      </span>
-
+                    <div class="shrink-0 self-center">
                       ${!item.available ? `
-                        <button disabled
-                          class="mt-2 px-3.5 py-1 rounded-full text-xs font-medium border border-gray-200 text-gray-400 bg-gray-50 cursor-not-allowed">
+                        <span class="inline-block text-xs font-semibold text-gray-400 px-3 py-1.5 rounded-full border border-gray-200">
                           No disponible
-                        </button>
+                        </span>
                       ` : qty === 0 ? `
                         <button onclick="addToCart('${item.id}')"
-                          class="mt-2 px-3.5 py-1 rounded-full text-xs font-bold border border-[#C81E1E] text-[#C81E1E] hover:bg-[#C81E1E] hover:text-white active:scale-95 transition cursor-pointer">
-                          Añadir +
+                          class="bg-white hover:bg-[#C81E1E] text-gray-900 hover:text-white border border-gray-300 hover:border-[#C81E1E] font-bold text-xs px-3.5 py-2 rounded-full shadow-2xs transition cursor-pointer">
+                          + Añadir
                         </button>
                       ` : `
-                        <div class="mt-2 inline-flex items-center bg-[#C81E1E] text-white rounded-full px-1.5 py-0.5 shadow-xs">
-                          <button onclick="updateCartQty('${item.id}', -1)"
-                            class="w-6 h-6 rounded-full hover:bg-[#B91C1C] flex items-center justify-center text-xs font-bold cursor-pointer"
-                            aria-label="Restar unidad">
+                        <div class="inline-flex items-center bg-[#FEF9C3] border border-[#EAB308] rounded-full p-0.5 shadow-2xs">
+                          <button onclick="changeCartQty('${item.id}', -1)"
+                            class="w-7 h-7 rounded-full hover:bg-[#FACC15] font-extrabold text-gray-900 flex items-center justify-center cursor-pointer">
                             −
                           </button>
-                          <span class="px-2 text-xs font-extrabold text-[#FACC15] min-w-[20px] text-center">${qty}</span>
-                          <button onclick="updateCartQty('${item.id}', 1)"
-                            class="w-6 h-6 rounded-full hover:bg-[#B91C1C] flex items-center justify-center text-xs font-bold cursor-pointer"
-                            aria-label="Sumar unidad">
+                          <span class="px-2.5 text-xs font-extrabold text-gray-900">${qty}</span>
+                          <button onclick="changeCartQty('${item.id}', 1)"
+                            class="w-7 h-7 rounded-full hover:bg-[#FACC15] font-extrabold text-gray-900 flex items-center justify-center cursor-pointer">
                             +
                           </button>
                         </div>
                       `}
                     </div>
-                  </div>
+                  </article>
                 `;
               }).join('')}
             </div>
@@ -824,44 +831,29 @@
         `;
       });
 
-      if (totalVisibleItems === 0) {
-        html = `
-          <div class="text-center py-16 bg-gray-50 rounded-3xl border border-gray-200/70">
-            <p class="font-serif text-xl font-bold text-gray-900">No encontramos platos con "${state.searchQuery}"</p>
-            <p class="text-sm text-gray-500 mt-1">Prueba buscando "pollo", "patatas", "alioli" o "croquetas".</p>
-            <button onclick="clearSearch(); filterByCategory('Todo');"
-              class="mt-4 px-4 py-2 bg-[#C81E1E] text-white text-xs font-bold rounded-full cursor-pointer">
-              Ver toda la carta
-            </button>
-          </div>
-        `;
-      }
-
       container.innerHTML = html;
     }
 
     // -----------------------------------------------------------------------
-    // 6. CARRITO DE PEDIDO PARA RECOGIDA (DRAWER LATERAL)
+    // 6. CARRITO DE PEDIDO Y CHECKOUT PARA RECOGIDA
     // -----------------------------------------------------------------------
     function addToCart(itemId) {
-      const product = state.menu.find(m => m.id === itemId);
-      if (!product || !product.available) return;
+      const item = state.menu.find(m => m.id === itemId);
+      if (!item || !item.available) return;
 
       state.lastConfirmedOrder = null;
       const existing = state.cart.find(c => c.id === itemId);
       if (existing) {
         existing.qty += 1;
       } else {
-        state.cart.push({ id: itemId, qty: 1 });
+        state.cart.push({ id: item.id, qty: 1 });
       }
-
       updateCartBadge();
       renderMenu();
-      renderCartDrawer();
-      showToast(`Añadido: ${product.name}`);
+      showToast(`Añadido: ${item.name}`);
     }
 
-    function updateCartQty(itemId, delta) {
+    function changeCartQty(itemId, delta) {
       const idx = state.cart.findIndex(c => c.id === itemId);
       if (idx === -1) return;
 
@@ -869,395 +861,285 @@
       if (state.cart[idx].qty <= 0) {
         state.cart.splice(idx, 1);
       }
-
-      updateCartBadge();
-      renderMenu();
-      renderCartDrawer();
-    }
-
-    function removeFromCart(itemId) {
-      state.cart = state.cart.filter(c => c.id !== itemId);
       updateCartBadge();
       renderMenu();
       renderCartDrawer();
     }
 
     function updateCartBadge() {
-      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('header-cart-count').textContent = totalItems;
+      const totalItems = state.cart.reduce((sum, entry) => sum + entry.qty, 0);
+      const badge = document.getElementById('header-cart-count');
+      if (badge) badge.textContent = totalItems;
     }
 
     function openCartDrawer() {
       renderCartDrawer();
-      const backdrop = document.getElementById('cart-backdrop');
-      const drawer = document.getElementById('cart-drawer');
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        drawer.classList.remove('translate-x-full');
-      });
+      document.getElementById('cart-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
     }
 
     function closeCartDrawer() {
-      const backdrop = document.getElementById('cart-backdrop');
-      const drawer = document.getElementById('cart-drawer');
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 280);
+      document.getElementById('cart-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
     }
 
-    function getCartDetails() {
-      return state.cart.map(entry => {
-        const product = state.menu.find(m => m.id === entry.id);
-        return {
-          ...product,
-          qty: entry.qty,
-          subtotal: product ? product.price * entry.qty : 0
-        };
-      }).filter(item => item && item.id);
-    }
-
-    function syncCustomerForm(field, value) {
+    function updateCustomerField(field, value) {
       state.customerForm[field] = value;
-    }
-
-    function renderCartDrawer() {
-      const body = document.getElementById('cart-body');
-      const footer = document.getElementById('cart-footer');
-
-      // Caso A: Mostrar ticket tras confirmar pedido simulado
-      if (state.lastConfirmedOrder) {
-        const order = state.lastConfirmedOrder;
-        const paymentLabel = order.paymentMethod === 'card'
-          ? `Tarjeta (simulado · •••• ${order.cardLast4 || '4242'})`
-          : 'Al recoger en local';
-        const waLines = [
-          `Hola El Pollo Dorado, acabo de hacer el pedido *${order.ticket}* para recoger:`,
-          ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`),
-          `*Total:* ${formatEuro(order.total)}`,
-          `*Pago:* ${paymentLabel}`,
-          `*Recogida:* ${order.pickupSlot}`,
-          `*Nombre:* ${order.customerName} (${order.phone})`
-        ];
-        if (order.notes) waLines.push(`*Notas:* ${order.notes}`);
-        const waText = encodeURIComponent(waLines.join('\n'));
-
-        body.innerHTML = `
-          <div class="bg-[#FEF9C3]/70 border border-[#EAB308] rounded-2xl p-5 text-center space-y-2">
-            <div class="w-12 h-12 rounded-full bg-[#C81E1E] text-[#FACC15] flex items-center justify-center mx-auto text-xl font-extrabold">
-              ✓
-            </div>
-            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-gray-900 bg-[#FACC15] px-2.5 py-0.5 rounded-full">
-              Pedido Simulado Confirmado
-            </span>
-            <h3 class="font-serif text-2xl font-bold text-gray-900">Ticket ${order.ticket}</h3>
-            <p class="text-xs text-gray-700">
-              Enviado al Back Office de cocina · Recogida prevista: <strong>${order.pickupSlot}</strong>
-            </p>
-          </div>
-
-          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-3 text-sm">
-            <div class="flex justify-between text-xs text-gray-500 border-b border-gray-200 pb-2">
-              <span>Cliente: <strong class="text-gray-900">${order.customerName}</strong></span>
-              <span>Tel: <strong class="text-gray-900">${order.phone}</strong></span>
-            </div>
-            <div class="flex justify-between text-xs text-gray-600 border-b border-gray-100 pb-2">
-              <span>Método de pago:</span>
-              <strong class="text-gray-900">${paymentLabel}</strong>
-            </div>
-            <ul class="space-y-2">
-              ${order.items.map(i => `
-                <li class="flex justify-between text-xs">
-                  <span class="text-gray-700"><strong>${i.qty}x</strong> ${i.name}</span>
-                  <span class="font-semibold text-gray-900">${formatEuro(i.price * i.qty)}</span>
-                </li>
-              `).join('')}
-            </ul>
-            ${order.notes ? `
-              <div class="text-xs bg-[#FEF9C3] text-gray-900 border border-[#EAB308]/50 rounded-xl p-2.5">
-                <strong>Nota para el asador:</strong> ${order.notes}
-              </div>
-            ` : ''}
-            <div class="flex justify-between items-center pt-2 border-t border-gray-200 font-bold text-base">
-              <span>${order.paymentMethod === 'card' ? 'Total cobrado (simulado)' : 'Total a pagar al recoger'}</span>
-              <span class="text-[#C81E1E] font-extrabold">${formatEuro(order.total)}</span>
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            <a href="https://wa.me/${WHATSAPP_PHONE}?text=${waText}" target="_blank" rel="noopener noreferrer"
-              class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-xs transition">
-              <span>Enviar pedido por WhatsApp (666 89 51 99)</span>
-              <span>↗</span>
-            </a>
-            <button onclick="switchToBackOfficeView(); closeCartDrawer();"
-              class="w-full py-2.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-xs transition cursor-pointer">
-              Ver este pedido en el Back Office →
-            </button>
-          </div>
-        `;
-
-        footer.innerHTML = `
-          <button onclick="startNewOrder()"
-            class="w-full py-2.5 px-4 rounded-xl border border-gray-300 bg-white hover:bg-gray-100 text-gray-800 font-semibold text-sm transition cursor-pointer">
-            Hacer otro pedido de prueba
-          </button>
-        `;
-        return;
+      if (field === 'paymentMethod') {
+        renderCartDrawer();
       }
-
-      // Caso B: Carrito vacío
-      const items = getCartDetails();
-      if (items.length === 0) {
-        body.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12">
-            <div class="w-14 h-14 rounded-full bg-[#FEF9C3] border-2 border-[#C81E1E] flex items-center justify-center text-2xl mb-3">
-              🍗
-            </div>
-            <h3 class="font-bold text-base text-gray-900">Tu pedido está vacío</h3>
-            <p class="text-xs text-gray-500 max-w-xs mt-1">
-              Añade pollos asados, arroces, comida casera o platos del Especial Navidades 2026 para recoger en c/ Av. Bruselas, 17.
-            </p>
-            <button onclick="closeCartDrawer()"
-              class="mt-5 px-5 py-2 rounded-full bg-[#C81E1E] text-white text-xs font-bold cursor-pointer">
-              Explorar la carta
-            </button>
-          </div>
-        `;
-        footer.innerHTML = `
-          <div class="text-center text-xs text-gray-400">
-            Recogida en local · Pago en tienda al recoger
-          </div>
-        `;
-        return;
-      }
-
-      // Caso C: Carrito con productos + formulario de recogida
-      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
-      const slots = ['En 20 min', '13:30', '14:00', '14:30', '20:30', '21:00'];
-
-      body.innerHTML = `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Productos seleccionados</span>
-            <span class="text-xs text-gray-500">${items.reduce((s, i) => s + i.qty, 0)} uds</span>
-          </div>
-          ${items.map(item => `
-            <div class="flex items-center justify-between gap-3 bg-gray-50 border border-gray-200/80 rounded-2xl p-3">
-              <div class="min-w-0">
-                <div class="font-bold text-xs text-gray-900 truncate">${item.name}</div>
-                <div class="text-xs text-gray-500 mt-0.5">${formatEuro(item.price)} / ud</div>
-              </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <div class="inline-flex items-center bg-white border border-gray-200 rounded-full px-1 py-0.5">
-                  <button onclick="updateCartQty('${item.id}', -1)"
-                    class="w-6 h-6 rounded-full hover:bg-gray-100 text-xs font-bold cursor-pointer">−</button>
-                  <span class="px-2 text-xs font-bold">${item.qty}</span>
-                  <button onclick="updateCartQty('${item.id}', 1)"
-                    class="w-6 h-6 rounded-full hover:bg-gray-100 text-xs font-bold cursor-pointer">+</button>
-                </div>
-                <button onclick="removeFromCart('${item.id}')" title="Eliminar"
-                  class="text-gray-400 hover:text-red-600 text-xs px-1 cursor-pointer">✕</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="space-y-2 pt-2 border-t border-gray-100">
-          <label class="block text-xs font-bold uppercase tracking-wider text-gray-700">
-            Franja horaria de recogida en tienda
-          </label>
-          <div class="grid grid-cols-3 gap-2">
-            ${slots.map(slot => {
-              const selected = state.customerForm.pickupSlot === slot;
-              return `
-                <button type="button" onclick="selectPickupSlot('${slot}')"
-                  class="py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                    selected
-                      ? 'bg-[#FACC15] text-gray-900 border-[#EAB308] shadow-xs'
-                      : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
-                  }">
-                  ${slot}
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-
-        <form id="checkout-form" onsubmit="confirmOrder(event)" class="space-y-3 pt-2 border-t border-gray-100">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">
-              Método de pago
-            </label>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="selectPaymentMethod('pickup')"
-                class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                  state.customerForm.paymentMethod === 'pickup'
-                    ? 'bg-[#FACC15] text-gray-900 border-[#EAB308] shadow-2xs'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
-                }">
-                Al recoger en tienda
-              </button>
-              <button type="button" onclick="selectPaymentMethod('card')"
-                class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                  state.customerForm.paymentMethod === 'card'
-                    ? 'bg-[#C81E1E] text-white border-[#C81E1E] shadow-2xs'
-                    : 'bg-white text-gray-700 border-gray-200 hover:border-[#C81E1E]'
-                }">
-                💳 Tarjeta (Simulado)
-              </button>
-            </div>
-          </div>
-
-          ${state.customerForm.paymentMethod === 'card' ? `
-            <div class="bg-[#FEF2F2]/70 border border-red-200 rounded-2xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#C81E1E]">Pago con tarjeta de prueba (no se realizan cargos reales)</span>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-700 mb-1">Número de tarjeta *</label>
-                <input id="card-number-input" type="text" inputmode="numeric" maxlength="19" required
-                  oninput="formatCardNumber(this)"
-                  placeholder="4242 •••• •••• 4242"
-                  class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[11px] font-semibold text-gray-700 mb-1">Caducidad *</label>
-                  <input type="text" inputmode="numeric" maxlength="5" required
-                    placeholder="12/28"
-                    class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-gray-700 mb-1">CVC *</label>
-                  <input type="text" inputmode="numeric" maxlength="4" required
-                    placeholder="123"
-                    class="w-full px-3 py-2 text-xs font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
-          <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Tu nombre *</label>
-            <input type="text" required value="${state.customerForm.name}"
-              oninput="syncCustomerForm('name', this.value)"
-              placeholder="Ej. María García"
-              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Teléfono móvil *</label>
-            <input type="tel" required value="${state.customerForm.phone}"
-              oninput="syncCustomerForm('phone', this.value)"
-              placeholder="Ej. 600 123 456"
-              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">Notas para el asador (opcional)</label>
-            <textarea rows="2" oninput="syncCustomerForm('notes', this.value)"
-              placeholder="Ej. Pollo bien dorado, extra salsa..."
-              class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]">${state.customerForm.notes}</textarea>
-          </div>
-        </form>
-      `;
-
-      footer.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-sm font-medium text-gray-600">${state.customerForm.paymentMethod === 'card' ? 'Total con tarjeta (simulado)' : 'Total (pago al recoger)'}</span>
-          <span class="text-xl font-extrabold text-[#C81E1E]">${formatEuro(total)}</span>
-        </div>
-        <button type="submit" form="checkout-form"
-          class="w-full py-3.5 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-sm transition cursor-pointer">
-          ${state.customerForm.paymentMethod === 'card' ? `Pagar ${formatEuro(total)} con Tarjeta (Simulado)` : 'Confirmar Pedido para Recogida (Simulado)'}
-        </button>
-      `;
     }
 
-    function selectPickupSlot(slot) {
-      state.customerForm.pickupSlot = slot;
-      renderCartDrawer();
+    function getCartDetailedItems() {
+      return state.cart.map(entry => {
+        const menuItem = state.menu.find(m => m.id === entry.id);
+        return menuItem ? { ...menuItem, qty: entry.qty } : null;
+      }).filter(Boolean);
     }
 
-    function selectPaymentMethod(method) {
-      state.customerForm.paymentMethod = method;
-      renderCartDrawer();
+    function buildWhatsAppOrderUrl(order) {
+      const lines = [
+        `Hola *El Pollo Dorado*, quiero confirmar mi pedido *${order.ticket}* para recoger:`,
+        ...order.items.map(i => `• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`),
+        `*Total:* ${formatEuro(order.total)}`,
+        `*Nombre:* ${order.customerName}`,
+        `*Teléfono:* ${order.phone}`,
+        `*Recogida:* ${order.pickupSlot}`,
+        order.notes ? `*Notas:* ${order.notes}` : ''
+      ].filter(Boolean);
+
+      return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
     }
 
-    function formatCardNumber(input) {
-      const digits = input.value.replace(/\D/g, '').slice(0, 16);
-      const groups = digits.match(/.{1,4}/g);
-      input.value = groups ? groups.join(' ') : '';
-      state.customerForm.cardLast4 = digits.slice(-4);
-    }
-
-    function confirmOrder(event) {
+    function handleConfirmOrder(event) {
       event.preventDefault();
-      const items = getCartDetails();
-      if (items.length === 0) return;
+      const detailedItems = getCartDetailedItems();
+      if (detailedItems.length === 0) return;
 
-      const total = items.reduce((sum, i) => sum + i.subtotal, 0);
+      const name = state.customerForm.name.trim();
+      const phone = state.customerForm.phone.trim();
+      if (!name || !phone) {
+        showToast('Completa tu nombre y teléfono para la recogida');
+        return;
+      }
+
+      const total = detailedItems.reduce((sum, i) => sum + i.price * i.qty, 0);
       const now = new Date();
-      const timeStr = now.toTimeString().slice(0, 5);
+      const createdAt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
       const newOrder = {
         ticket: `#PD-${state.ticketCounter++}`,
-        customerName: state.customerForm.name.trim() || 'Cliente Demo',
-        phone: state.customerForm.phone.trim() || '600 000 000',
+        customerName: name,
+        phone,
         pickupSlot: state.customerForm.pickupSlot,
         paymentMethod: state.customerForm.paymentMethod,
-        cardLast4: state.customerForm.cardLast4 || '4242',
+        cardLast4: state.customerForm.paymentMethod === 'card' ? '4242' : '',
         notes: state.customerForm.notes.trim(),
         status: 'Pendiente',
-        createdAt: timeStr,
-        items: items.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+        createdAt,
+        items: detailedItems.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
         total
       };
 
       state.orders.unshift(newOrder);
       state.lastConfirmedOrder = newOrder;
       state.cart = [];
-      state.customerForm.notes = '';
-      state.customerForm.cardLast4 = '';
-
       updateCartBadge();
       renderMenu();
-      renderCartDrawer();
       renderBackOffice();
-      showToast(`Pedido ${newOrder.ticket} confirmado`);
-    }
-
-    function startNewOrder() {
-      state.lastConfirmedOrder = null;
       renderCartDrawer();
+      showToast(`Pedido ${newOrder.ticket} registrado`);
     }
 
-    // -----------------------------------------------------------------------
-    // 7. BACK OFFICE (GESTIÓN DE PEDIDOS Y CARTA EN VIVO)
-    // -----------------------------------------------------------------------
-    function switchBackOfficeTab(tab) {
-      state.backOfficeTab = tab;
-      const ordersBtn = document.getElementById('bo-tab-orders-btn');
-      const menuBtn = document.getElementById('bo-tab-menu-btn');
-      const ordersPanel = document.getElementById('bo-orders-panel');
-      const menuPanel = document.getElementById('bo-menu-panel');
+    function renderCartDrawer() {
+      const body = document.getElementById('cart-body');
+      const footer = document.getElementById('cart-footer');
+      if (!body || !footer) return;
 
-      if (tab === 'orders') {
-        ordersBtn.className = 'px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
-        menuBtn.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
-        ordersPanel.classList.remove('hidden');
-        menuPanel.classList.add('hidden');
-      } else {
-        menuBtn.className = 'px-4 py-2 rounded-full text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
-        ordersBtn.className = 'px-4 py-2 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
-        menuPanel.classList.remove('hidden');
-        ordersPanel.classList.add('hidden');
+      if (state.lastConfirmedOrder) {
+        const order = state.lastConfirmedOrder;
+        const waUrl = buildWhatsAppOrderUrl(order);
+
+        body.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-emerald-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto">✓</div>
+            <h3 class="font-serif text-xl font-bold text-gray-900">¡Pedido registrado!</h3>
+            <p class="text-xs text-gray-600">Tu ticket de recogida es <strong class="text-gray-900">${order.ticket}</strong></p>
+          </div>
+
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex justify-between">
+              <span class="text-gray-500">Cliente:</span>
+              <span class="font-bold text-gray-900">${order.customerName} (${order.phone})</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Hora de recogida:</span>
+              <span class="font-bold text-gray-900">${order.pickupSlot}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Dirección:</span>
+              <span class="font-bold text-gray-900">c/ Av. Bruselas, 17</span>
+            </div>
+            <div class="border-t border-gray-200 pt-2 space-y-1">
+              ${order.items.map(i => `
+                <div class="flex justify-between">
+                  <span>${i.qty}x ${i.name}</span>
+                  <span class="font-semibold">${formatEuro(i.price * i.qty)}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="border-t border-gray-200 pt-2 flex justify-between text-sm font-extrabold text-[#C81E1E]">
+              <span>Total</span>
+              <span>${formatEuro(order.total)}</span>
+            </div>
+          </div>
+
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+            class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm py-3 px-4 rounded-full flex items-center justify-center gap-2 shadow-sm transition">
+            <span>💬 Enviar pedido por WhatsApp al local</span>
+          </a>
+        `;
+
+        footer.innerHTML = `
+          <button onclick="state.lastConfirmedOrder = null; closeCartDrawer();"
+            class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm py-3 rounded-full transition cursor-pointer">
+            Seguir viendo la carta
+          </button>
+        `;
+        return;
       }
+
+      const detailedItems = getCartDetailedItems();
+
+      if (detailedItems.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center mx-auto text-2xl">🍗</div>
+            <h3 class="font-bold text-base text-gray-900">Tu pedido está vacío</h3>
+            <p class="text-xs text-gray-500 max-w-xs mx-auto">
+              Añade pollos asados, paellas, platos caseros o encargos de Navidades 2026 para recoger en Playa de San Juan.
+            </p>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button onclick="closeCartDrawer()"
+            class="w-full bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm py-3 rounded-full transition cursor-pointer">
+            Explorar la carta
+          </button>
+        `;
+        return;
+      }
+
+      const subtotal = detailedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      body.innerHTML = `
+        <div class="space-y-3">
+          ${detailedItems.map(item => `
+            <div class="flex items-center justify-between gap-3 pb-3 border-b border-gray-100">
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm text-gray-900 truncate">${item.name}</div>
+                <div class="text-xs text-gray-500">${formatEuro(item.price)} / ud</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="inline-flex items-center bg-gray-100 rounded-full p-0.5">
+                  <button onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded-full hover:bg-white font-bold text-xs cursor-pointer">−</button>
+                  <span class="px-2 text-xs font-extrabold">${item.qty}</span>
+                  <button onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded-full hover:bg-white font-bold text-xs cursor-pointer">+</button>
+                </div>
+                <span class="font-extrabold text-xs sm:text-sm text-gray-900 w-16 text-right">
+                  ${formatEuro(item.price * item.qty)}
+                </span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <form id="checkout-form" onsubmit="handleConfirmOrder(event)" class="space-y-3.5 pt-2">
+          <h3 class="font-bold text-xs uppercase tracking-wider text-gray-500">Datos para la recogida</h3>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Nombre completo *</label>
+            <input type="text" required value="${state.customerForm.name}"
+              oninput="updateCustomerField('name', this.value)"
+              placeholder="Ej. María López"
+              class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C81E1E]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Teléfono *</label>
+              <input type="tel" required value="${state.customerForm.phone}"
+                oninput="updateCustomerField('phone', this.value)"
+                placeholder="600 123 456"
+                class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C81E1E]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Hora recogida</label>
+              <select onchange="updateCustomerField('pickupSlot', this.value)"
+                class="w-full text-sm border border-gray-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#C81E1E]">
+                <option value="En 20 min" ${state.customerForm.pickupSlot === 'En 20 min' ? 'selected' : ''}>En 20 min</option>
+                <option value="13:00" ${state.customerForm.pickupSlot === '13:00' ? 'selected' : ''}>13:00</option>
+                <option value="13:30" ${state.customerForm.pickupSlot === '13:30' ? 'selected' : ''}>13:30</option>
+                <option value="14:00" ${state.customerForm.pickupSlot === '14:00' ? 'selected' : ''}>14:00</option>
+                <option value="14:30" ${state.customerForm.pickupSlot === '14:30' ? 'selected' : ''}>14:30</option>
+                <option value="20:30" ${state.customerForm.pickupSlot === '20:30' ? 'selected' : ''}>20:30</option>
+                <option value="21:00" ${state.customerForm.pickupSlot === '21:00' ? 'selected' : ''}>21:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Forma de pago</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button type="button" onclick="updateCustomerField('paymentMethod', 'pickup')"
+                class="py-2 px-3 rounded-xl border font-bold cursor-pointer ${
+                  state.customerForm.paymentMethod === 'pickup'
+                    ? 'bg-[#FEF9C3] border-[#EAB308] text-gray-900'
+                    : 'bg-white border-gray-200 text-gray-600'
+                }">
+                🏪 Pagar al recoger
+              </button>
+              <button type="button" onclick="updateCustomerField('paymentMethod', 'card')"
+                class="py-2 px-3 rounded-xl border font-bold cursor-pointer ${
+                  state.customerForm.paymentMethod === 'card'
+                    ? 'bg-[#FEF9C3] border-[#EAB308] text-gray-900'
+                    : 'bg-white border-gray-200 text-gray-600'
+                }">
+                💳 Tarjeta en tienda
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notas para cocina (opcional)</label>
+            <textarea rows="2" oninput="updateCustomerField('notes', this.value)"
+              placeholder="Ej. Pollo bien dorado, fecha de encargo navideño..."
+              class="w-full text-sm border border-gray-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#C81E1E]">${state.customerForm.notes}</textarea>
+          </div>
+        </form>
+      `;
+
+      footer.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between text-base font-extrabold text-gray-900">
+            <span>Total a pagar al recoger</span>
+            <span class="text-[#C81E1E] text-lg">${formatEuro(subtotal)}</span>
+          </div>
+          <button type="submit" form="checkout-form"
+            class="w-full bg-[#C81E1E] hover:bg-[#B91C1C] text-white font-bold text-sm py-3.5 rounded-full shadow-sm transition cursor-pointer">
+            Confirmar pedido para recoger
+          </button>
+        </div>
+      `;
     }
 
+    // -----------------------------------------------------------------------
+    // 7. BACK OFFICE: GESTIÓN DE PEDIDOS, PRECIOS Y STOCK
+    // -----------------------------------------------------------------------
     function getStatusBadgeClass(status) {
       switch (status) {
         case 'Pendiente':
-          return 'bg-[#FEF9C3] text-gray-900 border-[#EAB308]';
+          return 'bg-amber-100 text-amber-800 border-amber-200';
         case 'En horno / Preparando':
           return 'bg-red-100 text-[#C81E1E] border-red-200';
         case 'Listo para recoger':
@@ -1265,7 +1147,27 @@
         case 'Entregado':
           return 'bg-gray-100 text-gray-600 border-gray-200';
         default:
-          return 'bg-gray-100 text-gray-800';
+          return 'bg-gray-100 text-gray-700 border-gray-200';
+      }
+    }
+
+    function switchBackOfficeTab(tab) {
+      state.backOfficeTab = tab;
+      const ordersPanel = document.getElementById('bo-orders-panel');
+      const menuPanel = document.getElementById('bo-menu-panel');
+      const ordersBtn = document.getElementById('bo-tab-orders-btn');
+      const menuBtn = document.getElementById('bo-tab-menu-btn');
+
+      if (tab === 'orders') {
+        ordersPanel.classList.remove('hidden');
+        menuPanel.classList.add('hidden');
+        ordersBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
+        menuBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
+      } else {
+        ordersPanel.classList.add('hidden');
+        menuPanel.classList.remove('hidden');
+        menuBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#C81E1E] text-white transition cursor-pointer';
+        ordersBtn.className = 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition cursor-pointer';
       }
     }
 
@@ -1457,11 +1359,13 @@
     // -----------------------------------------------------------------------
     // 8. INICIALIZACIÓN AL CARGAR LA PÁGINA
     // -----------------------------------------------------------------------
+    window.addEventListener('hashchange', checkPrivateBackOfficeRoute);
     window.addEventListener('DOMContentLoaded', () => {
       renderCategoryPills();
       renderMenu();
       updateCartBadge();
       renderBackOffice();
+      checkPrivateBackOfficeRoute();
     });
   </script>
 </body>
