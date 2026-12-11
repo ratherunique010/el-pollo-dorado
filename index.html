@@ -72,20 +72,22 @@
   <div id="client-view">
     <!-- Cabecera principal -->
     <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-gray-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-        <a href="#top" class="flex items-center gap-3 shrink-0">
-          <img src="logopollodorado.jpeg" alt="El Pollo Dorado" class="h-12 sm:h-14 w-auto rounded-xl object-contain" />
-          <div>
-            <span class="block font-black text-base sm:text-lg tracking-tight text-zinc-900 leading-none">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <a href="#top" class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <img src="logopollodorado.jpeg" alt="El Pollo Dorado" class="h-10 sm:h-14 w-auto rounded-xl object-contain shrink-0" />
+          <div class="min-w-0">
+            <span class="block font-black text-sm sm:text-lg tracking-tight text-zinc-900 leading-none truncate">
               EL POLLO <span class="text-[#C81E1E]">DORADO</span>
             </span>
-            <span class="block text-[11px] font-semibold text-zinc-500 mt-0.5">
-              Asador &amp; Comida Casera · c/ Av. Bruselas, 17 (Playa San Juan) · <strong class="text-[#C81E1E]">Solo Recogida</strong>
+            <span class="block text-[10px] sm:text-[11px] font-semibold text-zinc-500 mt-0.5 truncate">
+              <span class="hidden sm:inline">Asador &amp; Comida Casera · c/ Av. Bruselas, 17 (Playa San Juan) · </span>
+              <span class="sm:hidden">Playa San Juan · </span>
+              <strong class="text-[#C81E1E]">Solo Recogida</strong>
             </span>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-zinc-700">
+        <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-zinc-700 shrink-0">
           <a href="#carta" class="hover:text-[#C81E1E] transition">Carta</a>
           <a href="#navidades" onclick="filterByCategory('Especial Navidades 2026')" class="hover:text-[#C81E1E] transition">🎄 Navidades 2026</a>
           <a href="#nosotros" class="hover:text-[#C81E1E] transition">Nosotros</a>
@@ -93,9 +95,9 @@
         </nav>
 
         <button type="button" onclick="openCartDrawer()"
-          class="inline-flex items-center gap-2.5 bg-[#C81E1E] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xs transition cursor-pointer shrink-0">
+          class="inline-flex items-center gap-1.5 sm:gap-2.5 bg-[#C81E1E] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm px-3 sm:px-4 py-2 sm:py-2.5 rounded-full shadow-xs transition cursor-pointer shrink-0">
           <span>🛒 Pedido</span>
-          <span id="cart-badge" class="bg-[#FACC15] text-zinc-950 font-black text-xs px-2 py-0.5 rounded-full">0</span>
+          <span id="cart-badge" class="bg-[#FACC15] text-zinc-950 font-black text-xs px-1.5 sm:px-2 py-0.5 rounded-full">0</span>
         </button>
       </div>
     </header>
