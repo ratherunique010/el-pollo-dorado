@@ -512,6 +512,9 @@
       }
     };
 
+    // URL de tu servidor en Railway para crear sesiones reales de Stripe Checkout
+    const STRIPE_CHECKOUT_ENDPOINT = '/api/create-checkout-session';
+
     async function initCloudSync() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
@@ -595,7 +598,7 @@
       toastTimeout = setTimeout(() => {
         toast.classList.remove('opacity-100');
         toast.classList.add('opacity-0');
-      }, 2400);
+      }, 2800);
     }
 
     function handleSimTimeChange(mode) {
@@ -644,6 +647,18 @@
     function checkPrivateBackOfficeRoute() {
       const params = new URLSearchParams(window.location.search);
       const hash = window.location.hash.toLowerCase();
+
+      if (params.get('pago') === 'ok') {
+        const ticket = params.get('ticket') || '';
+        state.cart = [];
+        updateCartBadge();
+        showToast(ticket ? `¡Pago con Stripe completado! Pedido ${ticket} confirmado` : '¡Pago con Stripe completado!');
+        history.replaceState(null, '', window.location.pathname + (hash || ''));
+      } else if (params.get('pago') === 'cancelado') {
+        showToast('Pago con tarjeta cancelado. Tu carrito sigue guardado.');
+        history.replaceState(null, '', window.location.pathname + (hash || ''));
+      }
+
       if (hash === '#backoffice' || params.get('admin') === '1' || params.get('backoffice') === '1') {
         switchToBackOfficeView();
       }
@@ -947,7 +962,7 @@
           </ul>
 
           <div class="border-t border-gray-200 pt-3 flex items-center justify-between">
-            <span class="text-xs font-bold text-zinc-600">Total a pagar en local</span>
+            <span class="text-xs font-bold text-zinc-600">${state.customerForm.paymentMethod === 'card' ? 'Total a pagar con tarjeta' : 'Total a pagar en local'}</span>
             <span class="text-lg font-black text-[#C81E1E]">${formatEuro(total)}</span>
           </div>
 
@@ -979,6 +994,24 @@
               </select>
             </div>
             <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Método de pago</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="updateCustomerField('paymentMethod', 'pickup'); renderCartDrawer();"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod !== 'card' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-700 border-gray-300 hover:border-gray-400'}">
+                  🏪 En tienda
+                </button>
+                <button type="button" onclick="updateCustomerField('paymentMethod', 'card'); renderCartDrawer();"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod === 'card' ? 'bg-[#C81E1E] text-white border-[#C81E1E]' : 'bg-white text-zinc-700 border-gray-300 hover:border-gray-400'}">
+                  💳 Stripe (Tarjeta)
+                </button>
+              </div>
+              ${state.customerForm.paymentMethod === 'card' ? `
+                <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
+                  Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
+                </p>
+              ` : ''}
+            </div>
+            <div>
               <label class="block text-xs font-bold text-zinc-700 mb-1">Notas para cocina (opcional)</label>
               <input type="text" value="${state.customerForm.notes}"
                 oninput="updateCustomerField('notes', this.value)"
@@ -987,7 +1020,7 @@
             </div>
             <button type="submit"
               class="w-full py-3 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
-              Confirmar encargo (${formatEuro(total)})
+              ${state.customerForm.paymentMethod === 'card' ? `Pagar con Stripe (${formatEuro(total)})` : `Confirmar encargo (${formatEuro(total)})`}
             </button>
           </form>
         </div>
@@ -1010,13 +1043,15 @@
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ticketNum = 100 + state.orders.length + 1;
       const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const isCardPayment = state.customerForm.paymentMethod === 'card';
 
       const newOrder = {
         ticket: `#PD-${ticketNum}`,
         customerName: name,
         phone,
         pickupSlot: state.customerForm.pickupSlot || 'En 20 min',
-        paymentMethod: 'pickup',
+        paymentMethod: isCardPayment ? 'card' : 'pickup',
+        cardLast4: isCardPayment ? 'Stripe' : '',
         notes: state.customerForm.notes.trim(),
         status: 'Pendiente',
         createdAt: `${hh}:${mm}`,
@@ -1024,6 +1059,40 @@
         items: state.cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })),
         total
       };
+
+      if (isCardPayment) {
+        if (!window.location.protocol.startsWith('http')) {
+          showToast('Sube los archivos a Railway con STRIPE_SECRET_KEY para cobrar con tarjeta');
+          return;
+        }
+        try {
+          const response = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              order: newOrder,
+              successUrl: window.location.href,
+              cancelUrl: window.location.href
+            })
+          });
+          if (!response.ok) {
+            showToast('Stripe aún no está configurado en el servidor. Usa "En tienda".');
+            return;
+          }
+          const data = await response.json();
+          if (!data || !data.url) {
+            showToast('No se pudo iniciar la sesión de pago con Stripe');
+            return;
+          }
+          state.orders.unshift(newOrder);
+          savePersistedOrders(state.orders);
+          window.location.href = data.url;
+          return;
+        } catch (stripeErr) {
+          showToast('Servidor de Stripe no disponible. Elige "En tienda" o revisa Railway.');
+          return;
+        }
+      }
 
       state.orders.unshift(newOrder);
       savePersistedOrders(state.orders);
@@ -1264,7 +1333,7 @@
                 <div class="font-bold text-gray-900">${order.customerName}</div>
                 <div class="text-gray-500">${order.phone}</div>
                 <div class="text-[11px] font-semibold text-gray-600 mt-0.5">
-                  ${order.paymentMethod === 'card' ? `💳 Tarjeta (•••• ${order.cardLast4 || '4242'})` : '🏪 Pago en tienda'}
+                  ${order.paymentMethod === 'card' ? `💳 Pagado con Stripe` : '🏪 Pago en tienda'}
                 </div>
               </div>
               <div class="text-right">
@@ -1356,6 +1425,7 @@
       openCartDrawer,
       closeCartDrawer,
       updateCustomerField,
+      renderCartDrawer,
       handleConfirmOrder,
       switchBackOfficeTab,
       updateOrderStatus,
