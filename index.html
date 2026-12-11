@@ -374,7 +374,6 @@
     ];
 
     const INITIAL_MENU = [
-      // 1. Especial Navidades 2026
       { id: 'nav-pierna-media', name: 'PIERNA DE CERDO (MEDIA)', category: 'Especial Navidades 2026', price: 75.00, description: 'Especial Navidades 2026 · Media pieza asada al horno en su jugo.', available: true },
       { id: 'nav-pierna-entera', name: 'PIERNA DE CERDO (ENTERA)', category: 'Especial Navidades 2026', price: 120.00, description: 'Especial Navidades 2026 · Pieza entera asada tradicional para celebraciones.', available: true },
       { id: 'nav-cabrito', name: 'PALETILLA DE CABRITO LECHAL (PIEZA)', category: 'Especial Navidades 2026', price: 50.00, description: 'Especial Navidades 2026 · Pieza tierna asada lentamente.', available: true },
@@ -396,7 +395,6 @@
       { id: 'nav-patatas-arrugadas', name: 'PATATAS ARRUGADAS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Guarnición tradicional perfecta para asados.', available: true },
       { id: 'nav-huevos-rellenos', name: 'HUEVOS RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Clásico navideño preparado en casa.', available: true },
 
-      // 2. Pollos & Combinados
       { id: 'pollo-entero', name: 'POLLO ENTERO', category: 'Pollos & Combinados', price: 13.00, description: 'Pollo asado entero dorado al punto en su jugo.', available: true },
       { id: 'medio-pollo', name: 'MEDIO POLLO', category: 'Pollos & Combinados', price: 8.00, description: 'Media ración de nuestro pollo asado.', available: true },
       { id: 'pechuga', name: 'PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Pechuga de pollo preparada al momento.', available: true },
@@ -407,7 +405,6 @@
       { id: 'tortilla-cebolla', name: 'TORTILLA DE PATATAS CON CEBOLLA', category: 'Pollos & Combinados', price: 13.00, description: 'Tortilla española jugosa con cebolla.', available: true },
       { id: 'tortilla-pequena', name: 'TORTILLA DE PATATAS PEQUEÑA', category: 'Pollos & Combinados', price: 12.00, description: 'Formato pequeño recién cuajado.', available: true },
 
-      // 3. Arroces & Paellas
       { id: 'arroz-blanco', name: 'ARROZ BLANCO', category: 'Arroces & Paellas', price: 11.00, description: 'Ración de arroz blanco suelto.', available: true },
       { id: 'arroz-3-delicias', name: 'ARROZ 3 DELICIAS', category: 'Arroces & Paellas', price: 12.00, description: 'Salteado tradicional con tortilla, jamón y guisantes.', available: true },
       { id: 'paella-mariscos', name: 'PAELLA DE MARISCOS', category: 'Arroces & Paellas', price: 12.00, description: 'Con caldo de pescado casero y marisco seleccionado.', available: true },
@@ -419,7 +416,6 @@
       { id: 'paella-rape-gambas', name: 'PAELLA RAPE-GAMBAS', category: 'Arroces & Paellas', price: 14.00, description: 'Con lomos de rape y gambas.', available: true },
       { id: 'arroz-negro', name: 'ARROZ NEGRO', category: 'Arroces & Paellas', price: 14.00, description: 'Con tinta de calamar y tropezones marineros.', available: true },
 
-      // 4. Platos Caseros & Carnes
       { id: 'albondigas-guisantes', name: 'ALBÓNDIGAS CON GUISANTES (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Receta casera en salsa.', available: true },
       { id: 'magra-tomate', name: 'MAGRA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Magra tierna con salsa de tomate casera.', available: true },
       { id: 'bacalada-tomate', name: 'BACALADA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 25.00, description: 'Venta al peso (por kg) · Con tomate frito tradicional.', available: true },
@@ -434,18 +430,15 @@
       { id: 'canelon-gratinado', name: 'CANELÓN GRATINADO', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Con bechamel suave y queso gratinado.', available: true },
       { id: 'lenguado-patatas', name: 'LENGUADO CON PATATAS Y BERENJENA', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Al horno con guarnición de patatas y berenjena.', available: true },
 
-      // 5. Ensaladas & Marisco
       { id: 'ensaladilla-rusa', name: 'ENSALADILLA RUSA (KG)', category: 'Ensaladas & Marisco', price: 15.00, description: 'Venta al peso (por kg) · Elaborada a diario en casa.', available: true },
       { id: 'ensalada-mariscos', name: 'ENSALADA DE MARISCOS', category: 'Ensaladas & Marisco', price: 20.00, description: 'Fresca y abundante con marisco variado.', available: true },
       { id: 'salpicon-pulpo', name: 'SALPICÓN DE PULPO', category: 'Ensaladas & Marisco', price: 25.00, description: 'Con pulpo cocido, pimiento, cebolla y aliño suave.', available: true },
       { id: 'ensalada-murciana', name: 'ENSALADA MURCIANA (KG)', category: 'Ensaladas & Marisco', price: 16.00, description: 'Venta al peso (por kg) · Tomate, atún, huevo cocido y aceitunas.', available: true },
 
-      // 6. Postres & Croquetas
       { id: 'arroz-leche', name: 'ARROZ CON LECHE', category: 'Postres & Croquetas', price: 3.50, description: 'Postre casero cremoso con canela.', available: true },
       { id: 'natillas', name: 'NATILLAS', category: 'Postres & Croquetas', price: 3.50, description: 'Natillas caseras tradicionales.', available: true },
       { id: 'croquetas-unidad', name: 'CROQUETAS (UNIDAD)', category: 'Postres & Croquetas', price: 1.00, description: 'Precio por unidad · Elige las unidades que quieras.', available: true },
 
-      // 7. Bebidas
       { id: 'cerveza-1l', name: 'CERVEZA 1L', category: 'Bebidas', price: 3.50, description: 'Botella de 1 litro bien fría.', available: true },
       { id: 'botes', name: 'BOTES (REFRESCO / CERVEZA LATA)', category: 'Bebidas', price: 1.50, description: 'Lata fría 33 cl.', available: true },
       { id: 'agua-grande', name: 'AGUA GRANDE', category: 'Bebidas', price: 1.50, description: 'Botella de agua mineral grande.', available: true },
@@ -508,13 +501,12 @@
         name: '',
         phone: '',
         pickupSlot: 'En 20 min',
-        paymentMethod: 'pickup',
+        paymentMethod: 'card',
         cardLast4: '',
         notes: ''
       }
     };
 
-    // URL de tu servidor en Railway para crear sesiones reales de Stripe Checkout
     const STRIPE_CHECKOUT_ENDPOINT = '/api/create-checkout-session';
 
     async function initCloudSync() {
@@ -654,7 +646,7 @@
         const ticket = params.get('ticket') || '';
         state.cart = [];
         updateCartBadge();
-        showToast(ticket ? `¡Pago con Stripe completado! Pedido ${ticket} confirmado` : '¡Pago con Stripe completado!');
+        showToast(ticket ? `¡Pago con tarjeta completado! Pedido ${ticket} confirmado` : '¡Pago con tarjeta completado!');
         history.replaceState(null, '', window.location.pathname + (hash || ''));
       } else if (params.get('pago') === 'cancelado') {
         showToast('Pago con tarjeta cancelado. Tu carrito sigue guardado.');
@@ -675,7 +667,7 @@
         name: '',
         phone: '',
         pickupSlot: 'En 20 min',
-        paymentMethod: 'pickup',
+        paymentMethod: 'card',
         cardLast4: '',
         notes: ''
       };
@@ -964,7 +956,7 @@
           </ul>
 
           <div class="border-t border-gray-200 pt-3 flex items-center justify-between">
-            <span class="text-xs font-bold text-zinc-600">${state.customerForm.paymentMethod === 'card' ? 'Total a pagar con tarjeta' : 'Total a pagar en local'}</span>
+            <span class="text-xs font-bold text-zinc-600">Total a pagar con tarjeta</span>
             <span class="text-lg font-black text-[#C81E1E]">${formatEuro(total)}</span>
           </div>
 
@@ -997,21 +989,12 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-zinc-700 mb-1">Método de pago</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="updateCustomerField('paymentMethod', 'pickup'); renderCartDrawer();"
-                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod !== 'card' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white text-zinc-700 border-gray-300 hover:border-gray-400'}">
-                  🏪 En tienda
-                </button>
-                <button type="button" onclick="updateCustomerField('paymentMethod', 'card'); renderCartDrawer();"
-                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod === 'card' ? 'bg-[#C81E1E] text-white border-[#C81E1E]' : 'bg-white text-zinc-700 border-gray-300 hover:border-gray-400'}">
-                  💳 Stripe (Tarjeta)
-                </button>
+              <div class="w-full py-2 px-3 rounded-xl text-xs font-bold border bg-[#C81E1E] text-white border-[#C81E1E] text-center">
+                💳 Tarjeta
               </div>
-              ${state.customerForm.paymentMethod === 'card' ? `
-                <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
-                  Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
-                </p>
-              ` : ''}
+              <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
+                Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
+              </p>
             </div>
             <div>
               <label class="block text-xs font-bold text-zinc-700 mb-1">Notas para cocina (opcional)</label>
@@ -1022,7 +1005,7 @@
             </div>
             <button type="submit"
               class="w-full py-3 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
-              ${state.customerForm.paymentMethod === 'card' ? `Pagar con Stripe (${formatEuro(total)})` : `Confirmar encargo (${formatEuro(total)})`}
+              Pagar con tarjeta (${formatEuro(total)})
             </button>
           </form>
         </div>
@@ -1045,15 +1028,14 @@
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ticketNum = 100 + state.orders.length + 1;
       const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const isCardPayment = state.customerForm.paymentMethod === 'card';
 
       const newOrder = {
         ticket: `#PD-${ticketNum}`,
         customerName: name,
         phone,
         pickupSlot: state.customerForm.pickupSlot || 'En 20 min',
-        paymentMethod: isCardPayment ? 'card' : 'pickup',
-        cardLast4: isCardPayment ? 'Stripe' : '',
+        paymentMethod: 'card',
+        cardLast4: 'Tarjeta',
         notes: state.customerForm.notes.trim(),
         status: 'Pendiente',
         createdAt: `${hh}:${mm}`,
@@ -1062,62 +1044,36 @@
         total
       };
 
-      if (isCardPayment) {
-        if (!window.location.protocol.startsWith('http')) {
-          showToast('Sube los archivos a Railway con STRIPE_SECRET_KEY para cobrar con tarjeta');
-          return;
-        }
-        try {
-          const response = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              order: newOrder,
-              successUrl: window.location.href,
-              cancelUrl: window.location.href
-            })
-          });
-          if (!response.ok) {
-            showToast('Stripe aún no está configurado en el servidor. Usa "En tienda".');
-            return;
-          }
-          const data = await response.json();
-          if (!data || !data.url) {
-            showToast('No se pudo iniciar la sesión de pago con Stripe');
-            return;
-          }
-          state.orders.unshift(newOrder);
-          savePersistedOrders(state.orders);
-          window.location.href = data.url;
-          return;
-        } catch (stripeErr) {
-          showToast('Servidor de Stripe no disponible. Elige "En tienda" o revisa Railway.');
-          return;
-        }
+      if (!window.location.protocol.startsWith('http')) {
+        showToast('Sube los archivos a Railway con STRIPE_SECRET_KEY para cobrar con tarjeta');
+        return;
       }
 
-      state.orders.unshift(newOrder);
-      savePersistedOrders(state.orders);
-      state.lastConfirmedOrder = newOrder;
-      state.cart = [];
-      state.customerForm.notes = '';
-
-      updateCartBadge();
-      renderMenu();
-      renderCartDrawer();
-      renderBackOffice();
-
-      if (cloudEnabled && db && currentUser) {
-        try {
-          const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-          const docRef = await addDoc(ordersCol, newOrder);
-          newOrder.docId = docRef.id;
-        } catch (err) {
-          console.error('Error guardando pedido en la nube:', err);
+      try {
+        const response = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order: newOrder,
+            successUrl: window.location.href,
+            cancelUrl: window.location.href
+          })
+        });
+        if (!response.ok) {
+          showToast('No se pudo conectar con la pasarela de tarjeta.');
+          return;
         }
+        const data = await response.json();
+        if (!data || !data.url) {
+          showToast('No se pudo iniciar la sesión de pago con tarjeta');
+          return;
+        }
+        state.orders.unshift(newOrder);
+        savePersistedOrders(state.orders);
+        window.location.href = data.url;
+      } catch (stripeErr) {
+        showToast('Pasarela de pago no disponible. Revisa el servidor en Railway.');
       }
-
-      showToast(`Encargo ${newOrder.ticket} confirmado`);
     }
 
     function renderMenuCardHtml(item) {
@@ -1335,7 +1291,7 @@
                 <div class="font-bold text-gray-900">${order.customerName}</div>
                 <div class="text-gray-500">${order.phone}</div>
                 <div class="text-[11px] font-semibold text-gray-600 mt-0.5">
-                  ${order.paymentMethod === 'card' ? `💳 Pagado con Stripe` : '🏪 Pago en tienda'}
+                  ${order.paymentMethod === 'card' ? '💳 Pagado con tarjeta' : '🏪 Pago en tienda'}
                 </div>
               </div>
               <div class="text-right">
