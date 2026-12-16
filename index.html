@@ -118,8 +118,8 @@
         </span>
       </div>
 
-      <!-- Categorías y buscador en una barra compacta -->
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Categorías y buscador en una barra compacta fija al hacer scroll -->
+      <div class="sticky top-[57px] sm:top-[73px] z-20 bg-white/95 backdrop-blur py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
         <div class="relative w-full lg:w-80 shrink-0">
@@ -711,6 +711,10 @@
       state.selectedCategory = category;
       renderCategoryPills();
       renderMenu();
+      const cartaEl = document.getElementById('carta');
+      if (cartaEl && window.scrollY > cartaEl.offsetTop + 120) {
+        cartaEl.scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     function handleSearch(query) {
