@@ -1,88 +1,72 @@
-// Servidor ligero en Node.js + Express para servir El Pollo Dorado y crear pagos reales con Paycomet (Banco Sabadell)
+// Servidor ligero en Node.js + Express para servir El Pollo Dorado y crear sesiones reales de Stripe Checkout
 const express = require('express');
 const path = require('path');
+const Stripe = require('stripe');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Credenciales de Paycomet configuradas en las variables de entorno de Railway
-const PAYCOMET_API_KEY = process.env.PAYCOMET_API_KEY;
-const PAYCOMET_TERMINAL = process.env.PAYCOMET_TERMINAL;
-const PAYCOMET_API_URL = process.env.PAYCOMET_API_URL || 'https://rest.paycomet.com/v1/form';
+// Inicializa Stripe usando la clave secreta configurada en Railway (STRIPE_SECRET_KEY)
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+const stripe = stripeSecretKey ? new Stripe(stripeSecretKey) : null;
 
 app.use(express.json());
 
 // Sirve los archivos estáticos de la carpeta actual (index.html, logopollodorado.jpeg, etc.)
 app.use(express.static(__dirname));
 
-// Endpoint llamado desde el carrito cuando el cliente pulsa "Pagar con tarjeta"
-app.post('/api/paycomet/create-payment', async (req, res) => {
+// Endpoint llamado desde el carrito cuando el cliente elige "Stripe (Tarjeta)"
+app.post('/api/create-checkout-session', async (req, res) => {
   try {
-    if (!PAYCOMET_API_KEY || !PAYCOMET_TERMINAL) {
+    if (!stripe) {
       return res.status(500).json({
-        error: 'Falta configurar PAYCOMET_API_KEY o PAYCOMET_TERMINAL en las variables de entorno de Railway.'
+        error: 'Falta configurar STRIPE_SECRET_KEY en las variables de entorno de Railway.'
       });
     }
 
-    const { order } = req.body || {};
+    const { order, successUrl, cancelUrl } = req.body || {};
     if (!order || !Array.isArray(order.items) || order.items.length === 0) {
       return res.status(400).json({ error: 'El pedido no contiene productos válidos.' });
     }
 
-    // Calcula el total en céntimos de euro (requisito de Paycomet)
-    const totalEuros = order.items.reduce(
-      (sum, item) => sum + (Number(item.price) * (Number(item.qty) || 1)),
-      0
-    );
-    const amountCents = String(Math.round(totalEuros * 100));
-
-    // Genera un identificador de pedido único alfanumérico para Paycomet
-    const cleanTicket = String(order.ticket || 'PD').replace(/[^a-zA-Z0-9]/g, '');
-    const orderRef = `${cleanTicket}-${Date.now().toString().slice(-6)}`;
-
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol;
-    const baseUrl = `${protocol}://${req.get('host')}`;
-    const urlOk = `${baseUrl}/?pago=ok&ticket=${encodeURIComponent(order.ticket || '')}`;
-    const urlKo = `${baseUrl}/?pago=cancelado`;
-
-    // Petición a la API REST v1 de Paycomet para generar la URL del formulario de pago
-    const response = await fetch(PAYCOMET_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'PAYCOMET-API-TOKEN': PAYCOMET_API_KEY
+    // Convierte cada plato del carrito al formato de líneas de Stripe (en céntimos de euro)
+    const lineItems = order.items.map((item) => ({
+      price_data: {
+        currency: 'eur',
+        product_data: {
+          name: item.name,
+          description: `Recogida en El Pollo Dorado · Turno: ${order.pickupSlot || 'En 20 min'}`
+        },
+        unit_amount: Math.round(Number(item.price) * 100)
       },
-      body: JSON.stringify({
-        operationType: 1, // 1 = Autorización / Venta directa
-        language: 'es',
-        terminal: Number(PAYCOMET_TERMINAL),
-        payment: {
-          terminal: Number(PAYCOMET_TERMINAL),
-          order: orderRef,
-          amount: amountCents,
-          currency: 'EUR',
-          userInteraction: 1,
-          secure: 1,
-          productDescription: `Pedido ${order.ticket || ''} - El Pollo Dorado`,
-          urlOk,
-          urlKo
-        }
-      })
+      quantity: Number(item.qty) || 1
+    }));
+
+    const baseUrl = `${req.protocol}://${req.get('host')}`;
+    const cleanSuccess = `${baseUrl}/?pago=ok&ticket=${encodeURIComponent(order.ticket || '')}`;
+    const cleanCancel = `${baseUrl}/?pago=cancelado`;
+
+    // Crea la sesión oficial alojada en Stripe Checkout
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      line_items: lineItems,
+      customer_email: undefined,
+      metadata: {
+        ticket: order.ticket || '',
+        customerName: order.customerName || '',
+        phone: order.phone || '',
+        pickupSlot: order.pickupSlot || '',
+        notes: order.notes || ''
+      },
+      success_url: cleanSuccess,
+      cancel_url: cleanCancel
     });
 
-    const data = await response.json();
-
-    if (!response.ok || !data || !data.challengeUrl) {
-      console.error('Respuesta de error de Paycomet:', data);
-      return res.status(502).json({
-        error: data?.errorCode ? `Error Paycomet (${data.errorCode})` : 'No se pudo generar la URL de pago en Paycomet.'
-      });
-    }
-
-    return res.json({ url: data.challengeUrl });
+    return res.json({ url: session.url });
   } catch (error) {
-    console.error('Error creando sesión de Paycomet:', error);
-    return res.status(500).json({ error: error.message || 'Error interno con Paycomet' });
+    console.error('Error creando sesión de Stripe:', error);
+    return res.status(500).json({ error: error.message || 'Error interno con Stripe' });
   }
 });
 
@@ -92,5 +76,5 @@ app.get('*', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor de El Pollo Dorado (Paycomet) escuchando en el puerto ${PORT}`);
+  console.log(`Servidor de El Pollo Dorado escuchando en el puerto ${PORT}`);
 });
