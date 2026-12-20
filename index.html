@@ -508,7 +508,7 @@
     };
 
     const STRIPE_CHECKOUT_ENDPOINT = '/api/create-checkout-session';
-
+    const PAYCOMET_CHECKOUT_ENDPOINT = '/api/paycomet/create-payment';
     async function initCloudSync() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
@@ -960,7 +960,7 @@
           </ul>
 
           <div class="border-t border-gray-200 pt-3 flex items-center justify-between">
-            <span class="text-xs font-bold text-zinc-600">Total a pagar con tarjeta</span>
+            <span class="text-xs font-bold text-zinc-600">${state.customerForm.paymentMethod === 'store' ? 'Total a pagar en tienda' : 'Total a pagar con tarjeta'}</span>
             <span class="text-lg font-black text-[#C81E1E]">${formatEuro(total)}</span>
           </div>
 
@@ -993,12 +993,25 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-zinc-700 mb-1">Método de pago</label>
-              <div class="w-full py-2 px-3 rounded-xl text-xs font-bold border bg-[#C81E1E] text-white border-[#C81E1E] text-center">
-                💳 Tarjeta
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="updateCustomerField('paymentMethod', 'card'); renderCartDrawer();"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod === 'card' ? 'bg-[#C81E1E] text-white border-[#C81E1E]' : 'bg-white text-zinc-800 border-gray-300 hover:border-gray-400'}">
+                  💳 Tarjeta
+                </button>
+                <button type="button" onclick="updateCustomerField('paymentMethod', 'store'); renderCartDrawer();"
+                  class="py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${state.customerForm.paymentMethod === 'store' ? 'bg-[#18181B] text-white border-[#18181B]' : 'bg-white text-zinc-800 border-gray-300 hover:border-gray-400'}">
+                  🏪 Pagar en tienda
+                </button>
               </div>
-              <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
-                Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
-              </p>
+              ${state.customerForm.paymentMethod === 'store' ? `
+                <p class="text-[11px] text-zinc-700 bg-[#FEF9C3]/70 border border-[#FACC15] rounded-lg p-2 mt-1.5 leading-relaxed">
+                  Al confirmar se abrirá <strong>WhatsApp (+34 666 89 51 99)</strong> con tu pedido y pagarás al recoger en <strong>c/ Av. Bruselas, 17</strong>.
+                </p>
+              ` : `
+                <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
+                  Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
+                </p>
+              `}
             </div>
             <div>
               <label class="block text-xs font-bold text-zinc-700 mb-1">Notas para cocina (opcional)</label>
@@ -1008,8 +1021,8 @@
                 class="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none focus:border-[#C81E1E]" />
             </div>
             <button type="submit"
-              class="w-full py-3 px-4 rounded-xl bg-[#C81E1E] hover:bg-[#991B1B] text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
-              Pagar con tarjeta (${formatEuro(total)})
+              class="w-full py-3 px-4 rounded-xl ${state.customerForm.paymentMethod === 'store' ? 'bg-[#16A34A] hover:bg-[#15803D]' : 'bg-[#C81E1E] hover:bg-[#991B1B]'} text-white font-extrabold text-xs sm:text-sm transition cursor-pointer">
+              ${state.customerForm.paymentMethod === 'store' ? `Confirmar y enviar por WhatsApp (${formatEuro(total)})` : `Pagar con tarjeta (${formatEuro(total)})`}
             </button>
           </form>
         </div>
@@ -1032,14 +1045,15 @@
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ticketNum = 100 + state.orders.length + 1;
       const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const paymentMethod = state.customerForm.paymentMethod === 'store' ? 'store' : 'card';
 
       const newOrder = {
         ticket: `#PD-${ticketNum}`,
         customerName: name,
         phone,
         pickupSlot: state.customerForm.pickupSlot || 'En 20 min',
-        paymentMethod: 'card',
-        cardLast4: 'Tarjeta',
+        paymentMethod,
+        cardLast4: paymentMethod === 'store' ? 'Tienda' : 'Tarjeta',
         notes: state.customerForm.notes.trim(),
         status: 'Pendiente',
         createdAt: `${hh}:${mm}`,
@@ -1047,6 +1061,24 @@
         items: state.cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })),
         total
       };
+
+      if (paymentMethod === 'store') {
+        state.orders.unshift(newOrder);
+        savePersistedOrders(state.orders);
+        state.lastConfirmedOrder = newOrder;
+        state.cart = [];
+        updateCartBadge();
+        renderMenu();
+        renderCartDrawer();
+        renderBackOffice();
+
+        const linesText = newOrder.items.map(i => `• ${i.qty}x ${i.name} (${formatEuro(i.price * i.qty)})`).join('\n');
+        const waMessage = `Hola El Pollo Dorado, quiero hacer este encargo para recoger en tienda (${newOrder.pickupSlot}) y pagar en mostrador:\nTicket: ${newOrder.ticket}\nNombre: ${newOrder.customerName}\nTel: ${newOrder.phone}\n${linesText}\nTotal: ${formatEuro(newOrder.total)}${newOrder.notes ? `\nNotas: ${newOrder.notes}` : ''}`;
+        const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(waMessage)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast(`Pedido ${newOrder.ticket} listo para WhatsApp`);
+        return;
+      }
 
       if (!window.location.protocol.startsWith('http')) {
         showToast('Sube los archivos a Railway con STRIPE_SECRET_KEY para cobrar con tarjeta');
