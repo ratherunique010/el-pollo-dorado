@@ -508,7 +508,7 @@
     };
 
     const STRIPE_CHECKOUT_ENDPOINT = '/api/create-checkout-session';
-
+    const PAYCOMET_CHECKOUT_ENDPOINT = '/api/paycomet/create-payment';
     async function initCloudSync() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
@@ -997,7 +997,7 @@
                 💳 Tarjeta
               </div>
               <p class="text-[11px] text-zinc-600 bg-gray-50 border border-gray-200 rounded-lg p-2 mt-1.5 leading-relaxed">
-                Serás redirigido a la pasarela segura de <strong>Stripe</strong> para completar el pago con tarjeta.
+                Serás redirigido a la pasarela segura de <strong>Paycomet</strong> para completar el pago con tarjeta.
               </p>
             </div>
             <div>
@@ -1049,12 +1049,12 @@
       };
 
       if (!window.location.protocol.startsWith('http')) {
-        showToast('Sube los archivos a Railway con STRIPE_SECRET_KEY para cobrar con tarjeta');
+        showToast('Sube los archivos a Railway con las credenciales de Paycomet para cobrar con tarjeta');
         return;
       }
 
       try {
-        const response = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
+        const response = await fetch(PAYCOMET_CHECKOUT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -1064,19 +1064,19 @@
           })
         });
         if (!response.ok) {
-          showToast('No se pudo conectar con la pasarela de tarjeta.');
+          showToast('No se pudo conectar con la pasarela de Paycomet.');
           return;
         }
         const data = await response.json();
         if (!data || !data.url) {
-          showToast('No se pudo iniciar la sesión de pago con tarjeta');
+          showToast('No se pudo iniciar la sesión de pago con Paycomet');
           return;
         }
         state.orders.unshift(newOrder);
         savePersistedOrders(state.orders);
         window.location.href = data.url;
-      } catch (stripeErr) {
-        showToast('Pasarela de pago no disponible. Revisa el servidor en Railway.');
+      } catch (paycometErr) {
+        showToast('Pasarela Paycomet no disponible. Revisa el servidor en Railway.');
       }
     }
 
