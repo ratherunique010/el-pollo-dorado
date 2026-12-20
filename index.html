@@ -373,78 +373,89 @@
       'Bebidas'
     ];
 
+    // Imagen de respaldo por categoría (por si algún plato nuevo o foto no carga)
+    const CATEGORY_FALLBACK_IMAGES = {
+      'Especial Navidades 2026': 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80',
+      'Pollos & Combinados': 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=80',
+      'Arroces & Paellas': 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=400&q=80',
+      'Platos Caseros & Carnes': 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80',
+      'Ensaladas & Marisco': 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80',
+      'Postres & Croquetas': 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=400&q=80',
+      'Bebidas': 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80'
+    };
+
     const INITIAL_MENU = [
-      { id: 'nav-pierna-media', name: 'PIERNA DE CERDO (MEDIA)', category: 'Especial Navidades 2026', price: 75.00, description: 'Especial Navidades 2026 · Media pieza asada al horno en su jugo.', available: true },
-      { id: 'nav-pierna-entera', name: 'PIERNA DE CERDO (ENTERA)', category: 'Especial Navidades 2026', price: 120.00, description: 'Especial Navidades 2026 · Pieza entera asada tradicional para celebraciones.', available: true },
-      { id: 'nav-cabrito', name: 'PALETILLA DE CABRITO LECHAL (PIEZA)', category: 'Especial Navidades 2026', price: 50.00, description: 'Especial Navidades 2026 · Pieza tierna asada lentamente.', available: true },
-      { id: 'nav-cordero', name: 'PALETILLA DE CORDERO (PIEZA)', category: 'Especial Navidades 2026', price: 45.00, description: 'Especial Navidades 2026 · Pieza dorada al horno tradicional.', available: true },
-      { id: 'nav-redondo-cerdo', name: 'REDONDO DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración fileteada con salsa casera.', available: true },
-      { id: 'nav-redondo-ternera', name: 'REDONDO DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración de ternera asada en su jugo.', available: true },
-      { id: 'nav-redondo-pollo', name: 'REDONDO DE POLLO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración jugosa de pollo relleno asado.', available: true },
-      { id: 'nav-carrillada-cerdo', name: 'CARRILLADA DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Estofada a fuego lento hasta quedar melosa.', available: true },
-      { id: 'nav-carrillada-ternera', name: 'CARRILLADA DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 20.00, description: 'Especial Navidades 2026 · Ración de carrillada de ternera en salsa.', available: true },
-      { id: 'nav-codillo', name: 'CODILLO (PIEZA)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Pieza entera asada al punto.', available: true },
-      { id: 'nav-cocido', name: 'COCIDO (RACIÓN)', category: 'Especial Navidades 2026', price: 17.00, description: 'Especial Navidades 2026 · Ración completa tradicional.', available: true },
-      { id: 'nav-caldo-pelotas', name: 'CALDO CON PELOTAS (RACIÓN)', category: 'Especial Navidades 2026', price: 8.00, description: 'Especial Navidades 2026 · Receta típica navideña alicantina.', available: true },
-      { id: 'nav-sobre-barriga', name: 'SOBRE BARRIGA (RACIÓN)', category: 'Especial Navidades 2026', price: 18.00, description: 'Especial Navidades 2026 · Ración tradicional cocinada lentamente.', available: true },
-      { id: 'nav-dorada-rellena', name: 'DORADA RELLENA DE GAMBAS Y ESPINACAS (RACIÓN)', category: 'Especial Navidades 2026', price: 12.00, description: 'Especial Navidades 2026 · Horno tradicional con relleno marinero.', available: true },
-      { id: 'nav-tomates-rellenos', name: 'TOMATES RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 6.00, description: 'Especial Navidades 2026 · Entrante frío relleno casero.', available: true },
-      { id: 'nav-aguacate-relleno', name: 'AGUACATE RELLENO (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Entrante festivo preparado al momento.', available: true },
-      { id: 'nav-cocktail-marisco', name: 'COCKTAIL DE MARISCO (RACIÓN)', category: 'Especial Navidades 2026', price: 14.00, description: 'Especial Navidades 2026 · Selección de marisco con salsa rosa casera.', available: true },
-      { id: 'nav-pimientos-piquillo', name: 'PIMIENTOS DEL PIQUILLO RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 4.00, description: 'Especial Navidades 2026 · Ración de pimientos rellenos caseros.', available: true },
-      { id: 'nav-patatas-arrugadas', name: 'PATATAS ARRUGADAS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Guarnición tradicional perfecta para asados.', available: true },
-      { id: 'nav-huevos-rellenos', name: 'HUEVOS RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Clásico navideño preparado en casa.', available: true },
+      { id: 'nav-pierna-media', name: 'PIERNA DE CERDO (MEDIA)', category: 'Especial Navidades 2026', price: 75.00, description: 'Especial Navidades 2026 · Media pieza asada al horno en su jugo.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.00.19 p.m..jpg' },
+      { id: 'nav-pierna-entera', name: 'PIERNA DE CERDO (ENTERA)', category: 'Especial Navidades 2026', price: 120.00, description: 'Especial Navidades 2026 · Pieza entera asada tradicional para celebraciones.', available: true, image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-cabrito', name: 'PALETILLA DE CABRITO LECHAL (PIEZA)', category: 'Especial Navidades 2026', price: 50.00, description: 'Especial Navidades 2026 · Pieza tierna asada lentamente.', available: true, image: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-cordero', name: 'PALETILLA DE CORDERO (PIEZA)', category: 'Especial Navidades 2026', price: 45.00, description: 'Especial Navidades 2026 · Pieza dorada al horno tradicional.', available: true, image: 'https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-redondo-cerdo', name: 'REDONDO DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración fileteada con salsa casera.', available: true, image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-redondo-ternera', name: 'REDONDO DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración de ternera asada en su jugo.', available: true, image: 'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-redondo-pollo', name: 'REDONDO DE POLLO (RACIÓN)', category: 'Especial Navidades 2026', price: 24.00, description: 'Especial Navidades 2026 · Ración jugosa de pollo relleno asado.', available: true, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-carrillada-cerdo', name: 'CARRILLADA DE CERDO (RACIÓN)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Estofada a fuego lento hasta quedar melosa.', available: true, image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-carrillada-ternera', name: 'CARRILLADA DE TERNERA (RACIÓN)', category: 'Especial Navidades 2026', price: 20.00, description: 'Especial Navidades 2026 · Ración de carrillada de ternera en salsa.', available: true, image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-codillo', name: 'CODILLO (PIEZA)', category: 'Especial Navidades 2026', price: 15.00, description: 'Especial Navidades 2026 · Pieza entera asada al punto.', available: true, image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-cocido', name: 'COCIDO (RACIÓN)', category: 'Especial Navidades 2026', price: 17.00, description: 'Especial Navidades 2026 · Ración completa tradicional.', available: true, image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-caldo-pelotas', name: 'CALDO CON PELOTAS (RACIÓN)', category: 'Especial Navidades 2026', price: 8.00, description: 'Especial Navidades 2026 · Receta típica navideña alicantina.', available: true, image: 'https://images.unsplash.com/photo-1603105037880-880cd4edfb0d?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-sobre-barriga', name: 'SOBRE BARRIGA (RACIÓN)', category: 'Especial Navidades 2026', price: 18.00, description: 'Especial Navidades 2026 · Ración tradicional cocinada lentamente.', available: true, image: 'https://images.unsplash.com/photo-1504973960431-1c467e159aa4?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-dorada-rellena', name: 'DORADA RELLENA DE GAMBAS Y ESPINACAS (RACIÓN)', category: 'Especial Navidades 2026', price: 12.00, description: 'Especial Navidades 2026 · Horno tradicional con relleno marinero.', available: true, image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-tomates-rellenos', name: 'TOMATES RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 6.00, description: 'Especial Navidades 2026 · Entrante frío relleno casero.', available: true, image: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-aguacate-relleno', name: 'AGUACATE RELLENO (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Entrante festivo preparado al momento.', available: true, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-cocktail-marisco', name: 'COCKTAIL DE MARISCO (RACIÓN)', category: 'Especial Navidades 2026', price: 14.00, description: 'Especial Navidades 2026 · Selección de marisco con salsa rosa casera.', available: true, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-pimientos-piquillo', name: 'PIMIENTOS DEL PIQUILLO RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 4.00, description: 'Especial Navidades 2026 · Ración de pimientos rellenos caseros.', available: true, image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-patatas-arrugadas', name: 'PATATAS ARRUGADAS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Guarnición tradicional perfecta para asados.', available: true, image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=80' },
+      { id: 'nav-huevos-rellenos', name: 'HUEVOS RELLENOS (RACIÓN)', category: 'Especial Navidades 2026', price: 10.00, description: 'Especial Navidades 2026 · Clásico navideño preparado en casa.', available: true, image: 'https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=400&q=80' },
 
-      { id: 'pollo-entero', name: 'POLLO ENTERO', category: 'Pollos & Combinados', price: 13.00, description: 'Pollo asado entero dorado al punto en su jugo.', available: true },
-      { id: 'medio-pollo', name: 'MEDIO POLLO', category: 'Pollos & Combinados', price: 8.00, description: 'Media ración de nuestro pollo asado.', available: true },
-      { id: 'pechuga', name: 'PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Pechuga de pollo preparada al momento.', available: true },
-      { id: 'plato-combinado', name: 'PLATO COMBINADO: PATATAS + HUEVO + PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Plato completo listo para llevar.', available: true },
-      { id: 'ternera-huevo', name: 'TERNERA Y HUEVO', category: 'Pollos & Combinados', price: 10.00, description: 'Plato combinado con ternera tierna y huevo.', available: true },
-      { id: 'patatas-fritas', name: 'PATATAS FRITAS', category: 'Pollos & Combinados', price: 4.50, description: 'Ración de patatas fritas recién hechas.', available: true },
-      { id: 'patatas-alioli', name: 'PATATAS ALIOLI', category: 'Pollos & Combinados', price: 14.00, description: 'Patatas caseras con salsa alioli tradicional.', available: true },
-      { id: 'tortilla-cebolla', name: 'TORTILLA DE PATATAS CON CEBOLLA', category: 'Pollos & Combinados', price: 13.00, description: 'Tortilla española jugosa con cebolla.', available: true },
-      { id: 'tortilla-pequena', name: 'TORTILLA DE PATATAS PEQUEÑA', category: 'Pollos & Combinados', price: 12.00, description: 'Formato pequeño recién cuajado.', available: true },
+      { id: 'pollo-entero', name: 'POLLO ENTERO', category: 'Pollos & Combinados', price: 13.00, description: 'Pollo asado entero dorado al punto en su jugo.', available: true, image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=400&q=80' },
+      { id: 'medio-pollo', name: 'MEDIO POLLO', category: 'Pollos & Combinados', price: 8.00, description: 'Media ración de nuestro pollo asado.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.13.55 p.m..jpg' },
+      { id: 'pechuga', name: 'PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Pechuga de pollo preparada al momento.', available: true, image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80' },
+      { id: 'plato-combinado', name: 'PLATO COMBINADO: PATATAS + HUEVO + PECHUGA', category: 'Pollos & Combinados', price: 10.00, description: 'Plato completo listo para llevar.', available: true, image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80' },
+      { id: 'ternera-huevo', name: 'TERNERA Y HUEVO', category: 'Pollos & Combinados', price: 10.00, description: 'Plato combinado con ternera tierna y huevo.', available: true, image: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80' },
+      { id: 'patatas-fritas', name: 'PATATAS FRITAS', category: 'Pollos & Combinados', price: 4.50, description: 'Ración de patatas fritas recién hechas.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.02.59 p.m..jpg' },
+      { id: 'patatas-alioli', name: 'PATATAS ALIOLI', category: 'Pollos & Combinados', price: 14.00, description: 'Patatas caseras con salsa alioli tradicional.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.03.38 p.m..jpg' },
+      { id: 'tortilla-cebolla', name: 'TORTILLA DE PATATAS CON CEBOLLA', category: 'Pollos & Combinados', price: 13.00, description: 'Tortilla española jugosa con cebolla.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.04.14 p.m..jpg' },
+      { id: 'tortilla-pequena', name: 'TORTILLA DE PATATAS PEQUEÑA', category: 'Pollos & Combinados', price: 12.00, description: 'Formato pequeño recién cuajado.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.05.10 p.m..jpg' },
 
-      { id: 'arroz-blanco', name: 'ARROZ BLANCO', category: 'Arroces & Paellas', price: 11.00, description: 'Ración de arroz blanco suelto.', available: true },
-      { id: 'arroz-3-delicias', name: 'ARROZ 3 DELICIAS', category: 'Arroces & Paellas', price: 12.00, description: 'Salteado tradicional con tortilla, jamón y guisantes.', available: true },
-      { id: 'paella-mariscos', name: 'PAELLA DE MARISCOS', category: 'Arroces & Paellas', price: 12.00, description: 'Con caldo de pescado casero y marisco seleccionado.', available: true },
-      { id: 'paella-pollo-verduras', name: 'PAELLA POLLO-VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Receta tradicional con pollo y verduras frescas.', available: true },
-      { id: 'paella-magro-verduras', name: 'PAELLA MAGRO VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Con magro tierno y verduras de temporada.', available: true },
-      { id: 'arroz-a-banda', name: 'ARROZ A BANDA', category: 'Arroces & Paellas', price: 12.00, description: 'Clásico alicantino cocinado en fondo de pescado.', available: true },
-      { id: 'paella-bacalao', name: 'PAELLA BACALAO', category: 'Arroces & Paellas', price: 14.00, description: 'Con lascas de bacalao y sofrito tradicional.', available: true },
-      { id: 'paella-pulpo', name: 'PAELLA DE PULPO', category: 'Arroces & Paellas', price: 15.00, description: 'Arroz marinero con pulpo tierno.', available: true },
-      { id: 'paella-rape-gambas', name: 'PAELLA RAPE-GAMBAS', category: 'Arroces & Paellas', price: 14.00, description: 'Con lomos de rape y gambas.', available: true },
-      { id: 'arroz-negro', name: 'ARROZ NEGRO', category: 'Arroces & Paellas', price: 14.00, description: 'Con tinta de calamar y tropezones marineros.', available: true },
+      { id: 'arroz-blanco', name: 'ARROZ BLANCO', category: 'Arroces & Paellas', price: 11.00, description: 'Ración de arroz blanco suelto.', available: true, image: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=400&q=80' },
+      { id: 'arroz-3-delicias', name: 'ARROZ 3 DELICIAS', category: 'Arroces & Paellas', price: 12.00, description: 'Salteado tradicional con tortilla, jamón y guisantes.', available: true, image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-mariscos', name: 'PAELLA DE MARISCOS', category: 'Arroces & Paellas', price: 12.00, description: 'Con caldo de pescado casero y marisco seleccionado.', available: true, image: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-pollo-verduras', name: 'PAELLA POLLO-VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Receta tradicional con pollo y verduras frescas.', available: true, image: 'https://images.unsplash.com/photo-1515443961218-a51367888e4b?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-magro-verduras', name: 'PAELLA MAGRO VERDURAS', category: 'Arroces & Paellas', price: 11.00, description: 'Con magro tierno y verduras de temporada.', available: true, image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=80' },
+      { id: 'arroz-a-banda', name: 'ARROZ A BANDA', category: 'Arroces & Paellas', price: 12.00, description: 'Clásico alicantino cocinado en fondo de pescado.', available: true, image: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-bacalao', name: 'PAELLA BACALAO', category: 'Arroces & Paellas', price: 14.00, description: 'Con lascas de bacalao y sofrito tradicional.', available: true, image: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-pulpo', name: 'PAELLA DE PULPO', category: 'Arroces & Paellas', price: 15.00, description: 'Arroz marinero con pulpo tierno.', available: true, image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=400&q=80' },
+      { id: 'paella-rape-gambas', name: 'PAELLA RAPE-GAMBAS', category: 'Arroces & Paellas', price: 14.00, description: 'Con lomos de rape y gambas.', available: true, image: 'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?auto=format&fit=crop&w=400&q=80' },
+      { id: 'arroz-negro', name: 'ARROZ NEGRO', category: 'Arroces & Paellas', price: 14.00, description: 'Con tinta de calamar y tropezones marineros.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.06.00 p.m..jpg' },
 
-      { id: 'albondigas-guisantes', name: 'ALBÓNDIGAS CON GUISANTES (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Receta casera en salsa.', available: true },
-      { id: 'magra-tomate', name: 'MAGRA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Magra tierna con salsa de tomate casera.', available: true },
-      { id: 'bacalada-tomate', name: 'BACALADA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 25.00, description: 'Venta al peso (por kg) · Con tomate frito tradicional.', available: true },
-      { id: 'judias-jamon', name: 'JUDÍAS CON TAQUITOS DE JAMÓN (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Salteadas con jamón.', available: true },
-      { id: 'berenjenas-rellenas', name: 'BERENJENAS RELLENAS (UND)', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Precio por unidad · Gratinadas al horno.', available: true },
-      { id: 'berenjenas-rebozadas', name: 'BERENJENAS REBOZADAS (KG)', category: 'Platos Caseros & Carnes', price: 17.00, description: 'Venta al peso (por kg) · Crujientes y doradas.', available: true },
-      { id: 'caracoles-salsa', name: 'CARACOLES EN SALSA', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Guisados con salsa especiada tradicional.', available: true },
-      { id: 'carrillada-salsa', name: 'CARRILLADA EN SALSA', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Carrillada tierna en su salsa casera.', available: true },
-      { id: 'codillo-carta', name: 'CODILLO', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Codillo asado listo para llevar.', available: true },
-      { id: 'calamares-salsa', name: 'CALAMARES EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Tiernos en salsa marinera casera.', available: true },
-      { id: 'ternera-salsa', name: 'TERNERA EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Guiso tradicional de ternera.', available: true },
-      { id: 'canelon-gratinado', name: 'CANELÓN GRATINADO', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Con bechamel suave y queso gratinado.', available: true },
-      { id: 'lenguado-patatas', name: 'LENGUADO CON PATATAS Y BERENJENA', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Al horno con guarnición de patatas y berenjena.', available: true },
+      { id: 'albondigas-guisantes', name: 'ALBÓNDIGAS CON GUISANTES (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Receta casera en salsa.', available: true, image: 'https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=400&q=80' },
+      { id: 'magra-tomate', name: 'MAGRA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Magra tierna con salsa de tomate casera.', available: true, image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80' },
+      { id: 'bacalada-tomate', name: 'BACALADA CON TOMATE (KG)', category: 'Platos Caseros & Carnes', price: 25.00, description: 'Venta al peso (por kg) · Con tomate frito tradicional.', available: true, image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=400&q=80' },
+      { id: 'judias-jamon', name: 'JUDÍAS CON TAQUITOS DE JAMÓN (KG)', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Venta al peso (por kg) · Salteadas con jamón.', available: true, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80' },
+      { id: 'berenjenas-rellenas', name: 'BERENJENAS RELLENAS (UND)', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Precio por unidad · Gratinadas al horno.', available: true, image: 'https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=400&q=80' },
+      { id: 'berenjenas-rebozadas', name: 'BERENJENAS REBOZADAS (KG)', category: 'Platos Caseros & Carnes', price: 17.00, description: 'Venta al peso (por kg) · Crujientes y doradas.', available: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80' },
+      { id: 'caracoles-salsa', name: 'CARACOLES EN SALSA', category: 'Platos Caseros & Carnes', price: 18.00, description: 'Guisados con salsa especiada tradicional.', available: true, image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=400&q=80' },
+      { id: 'carrillada-salsa', name: 'CARRILLADA EN SALSA', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Carrillada tierna en su salsa casera.', available: true, image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=400&q=80' },
+      { id: 'codillo-carta', name: 'CODILLO', category: 'Platos Caseros & Carnes', price: 13.00, description: 'Codillo asado listo para llevar.', available: true, image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=400&q=80' },
+      { id: 'calamares-salsa', name: 'CALAMARES EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Tiernos en salsa marinera casera.', available: true, image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80' },
+      { id: 'ternera-salsa', name: 'TERNERA EN SALSA', category: 'Platos Caseros & Carnes', price: 19.00, description: 'Guiso tradicional de ternera.', available: true, image: 'https://images.unsplash.com/photo-1504973960431-1c467e159aa4?auto=format&fit=crop&w=400&q=80' },
+      { id: 'canelon-gratinado', name: 'CANELÓN GRATINADO', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Con bechamel suave y queso gratinado.', available: true, image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=400&q=80' },
+      { id: 'lenguado-patatas', name: 'LENGUADO CON PATATAS Y BERENJENA', category: 'Platos Caseros & Carnes', price: 8.00, description: 'Al horno con guarnición de patatas y berenjena.', available: true, image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=400&q=80' },
 
-      { id: 'ensaladilla-rusa', name: 'ENSALADILLA RUSA (KG)', category: 'Ensaladas & Marisco', price: 15.00, description: 'Venta al peso (por kg) · Elaborada a diario en casa.', available: true },
-      { id: 'ensalada-mariscos', name: 'ENSALADA DE MARISCOS', category: 'Ensaladas & Marisco', price: 20.00, description: 'Fresca y abundante con marisco variado.', available: true },
-      { id: 'salpicon-pulpo', name: 'SALPICÓN DE PULPO', category: 'Ensaladas & Marisco', price: 25.00, description: 'Con pulpo cocido, pimiento, cebolla y aliño suave.', available: true },
-      { id: 'ensalada-murciana', name: 'ENSALADA MURCIANA (KG)', category: 'Ensaladas & Marisco', price: 16.00, description: 'Venta al peso (por kg) · Tomate, atún, huevo cocido y aceitunas.', available: true },
+      { id: 'ensaladilla-rusa', name: 'ENSALADILLA RUSA (KG)', category: 'Ensaladas & Marisco', price: 15.00, description: 'Venta al peso (por kg) · Elaborada a diario en casa.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.06.49 p.m..jpg' },
+      { id: 'ensalada-mariscos', name: 'ENSALADA DE MARISCOS', category: 'Ensaladas & Marisco', price: 20.00, description: 'Fresca y abundante con marisco variado.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.07.24 p.m..jpg' },
+      { id: 'salpicon-pulpo', name: 'SALPICÓN DE PULPO', category: 'Ensaladas & Marisco', price: 25.00, description: 'Con pulpo cocido, pimiento, cebolla y aliño suave.', available: true, image: 'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=400&q=80' },
+      { id: 'ensalada-murciana', name: 'ENSALADA MURCIANA (KG)', category: 'Ensaladas & Marisco', price: 16.00, description: 'Venta al peso (por kg) · Tomate, atún, huevo cocido y aceitunas.', available: true, image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=400&q=80' },
 
-      { id: 'arroz-leche', name: 'ARROZ CON LECHE', category: 'Postres & Croquetas', price: 3.50, description: 'Postre casero cremoso con canela.', available: true },
-      { id: 'natillas', name: 'NATILLAS', category: 'Postres & Croquetas', price: 3.50, description: 'Natillas caseras tradicionales.', available: true },
-      { id: 'croquetas-unidad', name: 'CROQUETAS (UNIDAD)', category: 'Postres & Croquetas', price: 1.00, description: 'Precio por unidad · Elige las unidades que quieras.', available: true },
+      { id: 'arroz-leche', name: 'ARROZ CON LECHE', category: 'Postres & Croquetas', price: 3.50, description: 'Postre casero cremoso con canela.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.08.09 p.m..jpg' },
+      { id: 'natillas', name: 'NATILLAS', category: 'Postres & Croquetas', price: 3.50, description: 'Natillas caseras tradicionales.', available: true, image: 'Captura de pantalla 2026-12-20 a la(s) 11.08.35 p.m..jpg' },
+      { id: 'croquetas-unidad', name: 'CROQUETAS (UNIDAD)', category: 'Postres & Croquetas', price: 1.00, description: 'Precio por unidad · Elige las unidades que quieras.', available: true, image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80' },
 
-      { id: 'cerveza-1l', name: 'CERVEZA 1L', category: 'Bebidas', price: 3.50, description: 'Botella de 1 litro bien fría.', available: true },
-      { id: 'botes', name: 'BOTES (REFRESCO / CERVEZA LATA)', category: 'Bebidas', price: 1.50, description: 'Lata fría 33 cl.', available: true },
-      { id: 'agua-grande', name: 'AGUA GRANDE', category: 'Bebidas', price: 1.50, description: 'Botella de agua mineral grande.', available: true },
-      { id: 'agua-pequena', name: 'AGUA PEQUEÑA', category: 'Bebidas', price: 1.20, description: 'Botella de agua mineral pequeña.', available: true },
-      { id: 'cocacola-grande', name: 'COCA-COLA GRANDE', category: 'Bebidas', price: 3.50, description: 'Botella familiar fría.', available: true },
-      { id: 'cocacola-pequena', name: 'COCA-COLA PEQUEÑA', category: 'Bebidas', price: 2.50, description: 'Formato individual frío.', available: true }
+      { id: 'cerveza-1l', name: 'CERVEZA 1L', category: 'Bebidas', price: 3.50, description: 'Botella de 1 litro bien fría.', available: true, image: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=400&q=80' },
+      { id: 'botes', name: 'BOTES (REFRESCO / CERVEZA LATA)', category: 'Bebidas', price: 1.50, description: 'Lata fría 33 cl.', available: true, image: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=400&q=80' },
+      { id: 'agua-grande', name: 'AGUA GRANDE', category: 'Bebidas', price: 1.50, description: 'Botella de agua mineral grande.', available: true, image: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80' },
+      { id: 'agua-pequena', name: 'AGUA PEQUEÑA', category: 'Bebidas', price: 1.20, description: 'Botella de agua mineral pequeña.', available: true, image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=400&q=80' },
+      { id: 'cocacola-grande', name: 'COCA-COLA GRANDE', category: 'Bebidas', price: 3.50, description: 'Botella familiar fría.', available: true, image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80' },
+      { id: 'cocacola-pequena', name: 'COCA-COLA PEQUEÑA', category: 'Bebidas', price: 2.50, description: 'Formato individual frío.', available: true, image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=400&q=80' }
     ];
 
     const INITIAL_ORDERS = [
@@ -508,7 +519,6 @@
     };
 
     const STRIPE_CHECKOUT_ENDPOINT = '/api/create-checkout-session';
-    const PAYCOMET_CHECKOUT_ENDPOINT = '/api/paycomet/create-payment';
     async function initCloudSync() {
       try {
         if (typeof __firebase_config === 'undefined' || !__firebase_config) {
@@ -1116,37 +1126,48 @@
       const cartEntry = state.cart.find(c => c.id === item.id);
       const qtyInCart = cartEntry ? cartEntry.qty : 0;
       const isChristmas = item.category === 'Especial Navidades 2026';
+      const fallbackImg = CATEGORY_FALLBACK_IMAGES[item.category] || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80';
+      const imgUrl = item.image || fallbackImg;
 
       return `
-        <article class="bg-white border ${isChristmas ? 'border-gray-200' : 'border-gray-200'} rounded-2xl p-5 flex items-end justify-between gap-4 transition hover:shadow-md ${!item.available ? 'opacity-60' : ''}">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h4 class="font-extrabold text-base text-gray-900 leading-snug">${item.name}</h4>
-              ${!item.available ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800">Agotado hoy</span>' : ''}
-            </div>
-            <p class="text-xs text-gray-500 mt-1 leading-relaxed">${item.description || ''}</p>
-            <div class="mt-3 font-black text-base text-gray-900">${formatEuro(item.price)}</div>
+        <article class="bg-white border ${isChristmas ? 'border-gray-200' : 'border-gray-200'} rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3.5 sm:gap-4 transition hover:shadow-md ${!item.available ? 'opacity-60' : ''}">
+          <!-- Imagen del plato -->
+          <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0 border border-gray-100">
+            <img src="${imgUrl}" alt="${item.name}" loading="lazy"
+              onerror="this.onerror=null; this.src='${fallbackImg}';"
+              class="w-full h-full object-cover" />
           </div>
 
-          <div class="shrink-0">
-            ${!item.available ? `
-              <button type="button" disabled class="px-3.5 py-2 rounded-full text-xs font-bold bg-gray-100 text-gray-400 cursor-not-allowed">
-                No disponible
-              </button>
-            ` : qtyInCart > 0 ? `
-              <div class="inline-flex items-center gap-2 bg-gray-100 rounded-full p-1 border border-gray-200">
-                <button type="button" onclick="changeCartQty('${item.id}', -1)"
-                  class="w-7 h-7 rounded-full bg-white text-gray-900 font-extrabold text-sm flex items-center justify-center hover:bg-gray-200 transition cursor-pointer">−</button>
-                <span class="text-xs font-extrabold text-gray-900 min-w-[1.25rem] text-center">${qtyInCart}</span>
-                <button type="button" onclick="changeCartQty('${item.id}', 1)"
-                  class="w-7 h-7 rounded-full bg-[#C81E1E] text-white font-extrabold text-sm flex items-center justify-center hover:bg-[#991B1B] transition cursor-pointer">+</button>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-extrabold text-sm sm:text-base text-gray-900 leading-snug">${item.name}</h4>
+              ${!item.available ? '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800">Agotado hoy</span>' : ''}
+            </div>
+            <p class="text-xs text-gray-500 mt-1 leading-relaxed line-clamp-2">${item.description || ''}</p>
+            <div class="mt-2.5 flex items-center justify-between gap-2">
+              <span class="font-black text-sm sm:text-base text-gray-900">${formatEuro(item.price)}</span>
+
+              <div class="shrink-0">
+                ${!item.available ? `
+                  <button type="button" disabled class="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-400 cursor-not-allowed">
+                    No disponible
+                  </button>
+                ` : qtyInCart > 0 ? `
+                  <div class="inline-flex items-center gap-2 bg-gray-100 rounded-full p-1 border border-gray-200">
+                    <button type="button" onclick="changeCartQty('${item.id}', -1)"
+                      class="w-7 h-7 rounded-full bg-white text-gray-900 font-extrabold text-sm flex items-center justify-center hover:bg-gray-200 transition cursor-pointer">−</button>
+                    <span class="text-xs font-extrabold text-gray-900 min-w-[1.25rem] text-center">${qtyInCart}</span>
+                    <button type="button" onclick="changeCartQty('${item.id}', 1)"
+                      class="w-7 h-7 rounded-full bg-[#C81E1E] text-white font-extrabold text-sm flex items-center justify-center hover:bg-[#991B1B] transition cursor-pointer">+</button>
+                  </div>
+                ` : `
+                  <button type="button" onclick="addToCart('${item.id}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-[#C81E1E] text-gray-900 hover:text-white border border-gray-300 hover:border-[#C81E1E] transition cursor-pointer">
+                    + Añadir
+                  </button>
+                `}
               </div>
-            ` : `
-              <button type="button" onclick="addToCart('${item.id}')"
-                class="px-4 py-1.5 rounded-full text-xs font-bold bg-white hover:bg-[#C81E1E] text-gray-900 hover:text-white border border-gray-300 hover:border-[#C81E1E] transition cursor-pointer">
-                + Añadir
-              </button>
-            `}
+            </div>
           </div>
         </article>
       `;
